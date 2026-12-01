@@ -7,11 +7,13 @@
   "plugins": [
     {
       "name": "formsflow-design",
+      "displayName": "formsflow.ai design",
       "source": "./plugins/formsflow-design",
-      "description": "formsflow.ai design system: product UI, marketing site and email."
+      "description": "Design system for formsflow.ai: product UI, marketing site and email."
     },
     {
       "name": "aot-design",
+      "displayName": "AOT design",
       "source": "./plugins/aot-design",
       "description": "AOT Technologies design system: brand, collateral and AOT-branded product UI."
     }
