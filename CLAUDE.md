@@ -82,10 +82,13 @@ See the README's "Using these files".
    or a plugin's copy of `DESIGN.md`.
 3. **`make verify` must pass for every system.** That means 0 errors and 0
    warnings from the linter, plus each system's own checks.
-4. **Approval gate.** After building and verifying, summarise the diff and
+4. **This repo is public.** Never write credentials, client or customer
+   names, or internal-only links or data into any file, change request,
+   commit message or PR description.
+5. **Approval gate.** After building and verifying, summarise the diff and
    stop. Commit, push or open a PR only after a person approves. Never push to
    `main`.
-5. **Apply change requests exactly.** If a find-and-replace doesn't match
+6. **Apply change requests exactly.** If a find-and-replace doesn't match
    exactly once, stop and report it. Don't improvise a nearby edit.
 
 ## Writing prose for agents
