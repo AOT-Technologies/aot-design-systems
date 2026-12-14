@@ -10,6 +10,13 @@ load before building UI or writing copy for that brand. Both follow the
 | formsflow.ai | formsflow.ai product UI, marketing site and email | [`systems/formsflow/DESIGN.md`](systems/formsflow/DESIGN.md) |
 | AOT Technologies | AOT Technologies brand, collateral and AOT-branded product UI | [`systems/aot/DESIGN.md`](systems/aot/DESIGN.md) |
 
+## This repo is public
+
+Anyone can read this repo, its change requests and its full history. The
+plugins and releases below don't need repo access. Everything committed here,
+including change requests, commit messages and PR descriptions, is public.
+Never add credentials, client or customer names, or internal-only material.
+
 ## Using these files
 
 Give your agent one system, not both: formsflow.ai is an independent brand,
@@ -34,9 +41,8 @@ syncs.
 
 ### Claude Code without a claude.ai sign-in
 
-Add the marketplace from GitHub. You need read access to this repo and a
-stored git credential (`gh auth login`, then `gh auth setup-git`, or an SSH
-key loaded in `ssh-agent`).
+Add the marketplace from GitHub. The repo is public, so git clones it without
+a GitHub account or stored credential.
 
 ```
 claude plugin marketplace add AOT-Technologies/aot-design-systems
@@ -51,8 +57,11 @@ Plugins track `main`. To get updates automatically, turn on auto-update in
 
 Each merge to `main` that changes a system's `DESIGN.md` publishes a release
 tagged `<system>/YYYY-MM-DD`, with the file attached and that system's
-`CHANGELOG.md` entries as notes. You need read access to this repo; in CI, use
-a token that can read it.
+`CHANGELOG.md` entries as notes. The repo is public, so the files need no
+special access. The `gh` command below does need to be signed in (any account;
+in GitHub Actions, the built-in `GITHUB_TOKEN`). Without `gh`, download
+`DESIGN.md` from the
+[releases page](https://github.com/AOT-Technologies/aot-design-systems/releases).
 
 ```
 # latest formsflow release (use aot/ for AOT Technologies)
@@ -109,9 +118,9 @@ copy that `make build` writes; don't edit it. Releases are created by
    your approval before opening a PR.
 3. Open a PR; don't push to `main`. CI runs `make verify` for both systems on
    every PR, and `.github/CODEOWNERS` requests a review from @timng-aot.
-   Neither blocks a merge, because branch protection isn't available for this
-   private repo on the org's GitHub plan. Merge only after the check passes
-   and @timng-aot approves.
+   A branch ruleset on `main` requires a PR and a passing `verify` check
+   before merge. It doesn't require an approval, so merge only after
+   @timng-aot approves.
 
 `CLAUDE.md` has the rules Claude Code follows in this repo.
 
