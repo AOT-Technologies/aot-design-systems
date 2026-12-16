@@ -56,7 +56,7 @@ Why each choice:
   `primary/surface` stays `indigo-50` for selected rows and info.
 - **A new 950 step on every hue ramp.** Every ramp gets one, not only
   yellow and green, so the ramps keep the same steps (`gray` already has
-  `gray-950`). Rule: each 950 keeps its family's OKLCH hue and chroma
+  `gray-950`, and the `ai` gradient gets `ai/950`). Rule: each 950 keeps its family's OKLCH hue and chroma
   (chroma lowered only where needed to stay in sRGB), at whichever is darker:
   OKLCH lightness 0.08 below its `shade`, or the lightness where it reaches
   6:1 on white. So every 950 is at least one step darker than its shade and
@@ -129,9 +129,14 @@ Made by Tim, 2026-12-16.
    | purple | #6601A0 | 10.11 | 8.72 | 8.1 |
    | pink | #8D0134 | 9.60 | 8.19 | 8.2 |
 
-   `gray` is unchanged: it already has `gray-950`. The `ai` gradient is
-   not changed here.
-3. Check: the new export has each 950 above with that hex, and every other
+   `gray` is unchanged: it already has `gray-950`.
+3. Add the paint style `ff/color/ai/950`: a linear gradient from
+   `indigo-950` #0D00A3 to `purple-950` #6601A0, matching how `ai/50` to
+   `ai/shade` pair the indigo and purple steps. The `ai` gradients are paint
+   styles, not variables, so they aren't in the token export. (Today's `ai`
+   stops are typed hex values; binding them to the indigo and purple
+   variables would keep them in step, but isn't part of this request.)
+4. Check: the new export has each 950 above with that hex, and every other
    primitive named in this request with the same hex values.
 
 ## Part B: source edits
