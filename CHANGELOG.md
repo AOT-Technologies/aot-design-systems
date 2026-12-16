@@ -3,6 +3,27 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-15 [caseflow] First version
+
+- New system, derived from formsflow.ai. It holds only caseflow's extensions
+  (dark mode; success, warning, critical, lifecycle and stamp colours; an
+  eight-colour chart palette per mode and an ageing scale; JetBrains Mono)
+  and its deliberate overrides (indigo-shade primary, tinted greys, its own
+  shadows, card, control and dialog radii, and a solid primary button with
+  the control radius rather than formsflow's outlined pill).
+- Values mirror caseflow's default theme after its 15 Dec 2026 style-audit
+  changes.
+- Request: `changes/2026-12-15-caseflow-derived-system.md`.
+
+## 2026-12-15 [repo] Derived systems
+
+- A system can name a `base` in `system.json`. Its plugin carries a copy of
+  the base's `DESIGN.md`, and the new `base-refs` check verifies that every
+  `= <base> <primitive>` comment in its front matter matches the base's
+  export.
+- New `caseflow-design` plugin in the marketplace. README and `CLAUDE.md`
+  describe derived systems.
+
 ## 2026-11-12 [aot] Upstream reference after the move to Claude
 
 - The source comment in `DESIGN.md` and `system.json` now name the AOT Design

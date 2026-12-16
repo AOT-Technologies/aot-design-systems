@@ -1,0 +1,8 @@
+{
+  "name": "caseflow",
+  "title": "caseflow",
+  "mode": "manual",
+  "base": "formsflow",
+  "source": "caseflow's default theme file, packages/design-tokens/themes/caseflow.json in the caseflow repo. A value changes there first, then is mirrored here through a change request.",
+  "checks": ["base-refs", "plugin-current", "lint"]
+}

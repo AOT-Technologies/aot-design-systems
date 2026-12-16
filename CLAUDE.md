@@ -1,6 +1,7 @@
 # CLAUDE.md: AOT design systems repo
 
-This repo is the shared source for two design systems. Each system has its own
+This repo is the shared source for two design systems, plus caseflow, a
+product system derived from formsflow. Each system has its own
 `DESIGN.md`, the reference AI agents load before generating UI or copy for that
 brand. Both follow the DESIGN.md format
 (https://github.com/google-labs-code/design.md). Agents across the organisation
@@ -11,6 +12,7 @@ stay inside the rules below.
 | --- | --- | --- | --- |
 | formsflow.ai | `systems/formsflow/` | generated | Figma exports in `tokens/`, plus `src/` |
 | AOT Technologies | `systems/aot/` | manual | AOT Design System artifact in Claude (https://claude.ai/artifact/YCmVtamuUv1XR4spQE447N) |
+| caseflow | `systems/caseflow/` | manual, base `formsflow` | caseflow's default theme file (`packages/design-tokens/themes/caseflow.json` in the caseflow repo) |
 
 Each folder's `system.json` records its mode and the checks it must pass.
 
@@ -58,7 +60,24 @@ Run `make build SYSTEM=aot` afterwards to refresh its plugin copy.
   named spacing (`xs` to `3xl`), and component references such as
   `"{colors.primary}"`.
 
-## Distribution (both systems)
+## caseflow (manual, derived from formsflow)
+
+`systems/caseflow/DESIGN.md` is the source file, edited directly. It holds
+only caseflow's extensions to formsflow (dark mode, status, lifecycle and
+chart colours, the monospace face) and its deliberate overrides (tinted
+greys, shadows, radii, buttons). Agents load formsflow's file first.
+
+- caseflow's theme file is upstream. A value changes there first and is
+  mirrored here through a change request. Don't change a value only here.
+- Never copy formsflow's tokens or prose into caseflow's file. Where a
+  caseflow role is a formsflow primitive, write its hex with a
+  `# = formsflow <name>` comment; the `base-refs` check verifies it.
+- When formsflow takes on something caseflow extends (for example status
+  colours), remove it from caseflow's file in the same change.
+- A caseflow change request has `System: caseflow`. A change to formsflow
+  that caseflow needs is a separate formsflow request.
+
+## Distribution (all systems)
 
 Consumers get each `DESIGN.md` through a Claude plugin or a GitHub release.
 See the README's "Using these files".
@@ -66,14 +85,16 @@ See the README's "Using these files".
 - `.claude-plugin/marketplace.json` lists one plugin per system, in
   `plugins/<system>-design/`. `plugin.json` and `SKILL.md` are hand-authored.
   The `DESIGN.md` beside `SKILL.md` is a generated copy: `make build` writes
-  it, and `make verify` fails if it's stale. Leave `version` out of
+  it, and `make verify` fails if it's stale. A derived system's plugin also
+  carries `<base>.md`, a generated copy of its base's `DESIGN.md`, so its
+  skill can load both. Leave `version` out of
   `plugin.json` so plugins track `main`.
 - `.github/workflows/release.yml` runs `scripts/release.py` on every push to
   `main`. It releases each system whose `DESIGN.md` changed, tagged
   `<system>/YYYY-MM-DD`, with that system's `CHANGELOG.md` entries as notes.
   Never create tags or releases by hand.
 
-## Hard rules (both systems)
+## Hard rules (all systems)
 
 1. **Don't invent values.** No new colours, sizes, radii, shadows, font
    families, spacing steps or components unless a change request specifies

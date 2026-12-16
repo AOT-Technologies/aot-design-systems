@@ -5,6 +5,9 @@ verify.py: run the checks each system declares in systems/<name>/system.json.
     build-current  DESIGN.md matches a fresh build from source (generated systems)
     prose-ramp     the primitive colour ramp in the prose matches tokens/variables.json
     plugin-current the Claude Code plugin's copy of DESIGN.md matches the system's
+                   (and, for a derived system, its copy of the base's DESIGN.md)
+    base-refs      every "= <base> <primitive>" comment in a derived system's front
+                   matter names a primitive in the base's export, with the same hex
     lint           the DESIGN.md linter reports 0 errors and 0 warnings
 
 Usage:
@@ -59,7 +62,28 @@ def check_plugin_current(name, _):
     copy = build_plugins.copy_path(name)
     if not copy.exists() or copy.read_text() != (SYSTEMS / name / "DESIGN.md").read_text():
         return f"{copy.relative_to(ROOT)} is out of date: run `make build SYSTEM={name}` and commit the result."
+    base_copy = build_plugins.base_copy_path(name)
+    if base_copy:
+        base = build_plugins.base_of(name)
+        if not base_copy.exists() or base_copy.read_text() != (SYSTEMS / base / "DESIGN.md").read_text():
+            return f"{base_copy.relative_to(ROOT)} is out of date: run `make build SYSTEM={name}` and commit the result."
     return None
+
+
+def check_base_refs(name, _):
+    base = build_plugins.base_of(name)
+    if not base:
+        return "base-refs needs a \"base\" in system.json."
+    tokens = json.loads((SYSTEMS / base / "tokens" / "variables.json").read_text())["ff"]["color"]
+    exported = {f"{f}-{s}": t["$value"]["hex"].upper() for f, steps in tokens.items() for s, t in steps.items()}
+    front = (SYSTEMS / name / "DESIGN.md").read_text().split("---")[1]
+    problems = []
+    for role, hx, prim in re.findall(rf'^\s+([\w-]+): "(#[0-9A-Fa-f]{{6}})".*?= {base} ([\w-]+)', front, re.M):
+        if prim not in exported:
+            problems.append(f"{role}: {base} has no primitive '{prim}'")
+        elif exported[prim] != hx.upper():
+            problems.append(f"{role}: {hx} but {base} {prim} is {exported[prim]}")
+    return "\n      ".join(problems) or None
 
 
 def check_lint(name, linter):
@@ -79,7 +103,8 @@ def check_lint(name, linter):
 
 
 CHECKS = {"build-current": check_build_current, "prose-ramp": check_prose_ramp,
-          "plugin-current": check_plugin_current, "lint": check_lint}
+          "plugin-current": check_plugin_current, "base-refs": check_base_refs,
+          "lint": check_lint}
 
 
 def main():
