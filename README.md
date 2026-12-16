@@ -1,14 +1,16 @@
 # AOT design systems: DESIGN.md source
 
 This repo is the shared source for two design systems, **formsflow.ai** and
-**AOT Technologies**. Each has its own `DESIGN.md`: the reference AI agents
-load before building UI or writing copy for that brand. Both follow the
+**AOT Technologies**, and for **caseflow**, a product system derived from
+formsflow.ai. Each has its own `DESIGN.md`: the reference AI agents load
+before building UI or writing copy for that brand. All follow the
 [DESIGN.md format](https://github.com/google-labs-code/design.md).
 
 | System | Use it for | File |
 | --- | --- | --- |
 | formsflow.ai | formsflow.ai product UI, marketing site and email | [`systems/formsflow/DESIGN.md`](systems/formsflow/DESIGN.md) |
 | AOT Technologies | AOT Technologies brand, collateral and AOT-branded product UI | [`systems/aot/DESIGN.md`](systems/aot/DESIGN.md) |
+| caseflow | caseflow product UI. Holds only caseflow's extensions to and overrides of formsflow.ai; load formsflow.ai's first | [`systems/caseflow/DESIGN.md`](systems/caseflow/DESIGN.md) |
 
 ## This repo is public
 
@@ -19,11 +21,14 @@ Never add credentials, client or customer names, or internal-only material.
 
 ## Using these files
 
-Give your agent one system, not both: formsflow.ai is an independent brand,
-and mixing the two produces neither. Get the file through one of the routes
+Give your agent one system: formsflow.ai is an independent brand, and mixing
+it with AOT's produces neither. caseflow is the exception that proves the
+rule: it is formsflow.ai plus a short file of its own, and its plugin loads
+both, in order. Get the file through one of the routes
 below so updates reach you, and don't copy values out of it into other files.
 
-Each system ships as a Claude plugin (`formsflow-design` or `aot-design`)
+Each system ships as a Claude plugin (`formsflow-design`, `aot-design` or
+`caseflow-design`)
 from this repo's marketplace, `aot-design-systems`. The plugin holds a skill
 that loads the brand's `DESIGN.md` before UI or copy work.
 
@@ -77,7 +82,7 @@ agents look for `DESIGN.md`, and replace it whole when you update.
 
 ## How each system is maintained
 
-The two systems come from different sources, so they're maintained
+The systems come from different sources, so they're maintained
 differently.
 
 **formsflow.ai is generated.** Don't edit its `DESIGN.md` directly.
@@ -103,9 +108,17 @@ AOT Technologies Design System, a Design System artifact in Claude
 (https://claude.ai/artifact/YCmVtamuUv1XR4spQE447N), is upstream: a token
 change is made there first, then mirrored here.
 
+**caseflow is hand-authored and derived from formsflow.ai.** Its `system.json`
+names `formsflow` as its `base`. Its `DESIGN.md` holds only what caseflow adds
+or deliberately overrides, and marks a role that is a formsflow primitive with
+a `= formsflow <name>` comment; `make verify` checks each one against
+formsflow's export. caseflow's default theme file, in the caseflow repo, is
+upstream: a value changes there first, then is mirrored here.
+
 **Plugins and releases are built from the systems.** Each plugin's `SKILL.md`
 and `plugin.json` are hand-authored. The `DESIGN.md` beside `SKILL.md` is a
-copy that `make build` writes; don't edit it. Releases are created by
+copy that `make build` writes; don't edit it. A derived system's plugin also
+carries a copy of its base's `DESIGN.md` (caseflow's carries `formsflow.md`). Releases are created by
 `.github/workflows/release.yml`; don't tag or release by hand.
 
 ## Proposing a change
@@ -116,7 +129,7 @@ copy that `make build` writes; don't edit it. Releases are created by
 2. Once the request is approved, run `/apply-change changes/<file>.md` in
    Claude Code. It applies the edits, rebuilds, verifies, and then waits for
    your approval before opening a PR.
-3. Open a PR; don't push to `main`. CI runs `make verify` for both systems on
+3. Open a PR; don't push to `main`. CI runs `make verify` for every system on
    every PR, and `.github/CODEOWNERS` requests a review from @timng-aot.
    A branch ruleset on `main` requires a PR and a passing `verify` check
    before merge. It doesn't require an approval, so merge only after

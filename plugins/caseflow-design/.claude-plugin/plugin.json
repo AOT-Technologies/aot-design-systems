@@ -1,0 +1,8 @@
+{
+  "name": "caseflow-design",
+  "displayName": "caseflow design",
+  "description": "caseflow design system: formsflow.ai plus caseflow's extensions and overrides. Includes formsflow.ai's DESIGN.md, so install this instead of formsflow.ai design for caseflow work.",
+  "author": {
+    "name": "AOT Technologies"
+  }
+}
