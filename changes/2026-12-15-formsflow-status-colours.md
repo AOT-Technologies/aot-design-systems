@@ -86,7 +86,8 @@ Made by Tim, 2026-12-16.
    reason in "Why". `red` stays free.
 2. **Text steps:** add a `950` step to every hue ramp, by the rule in
    "Proposed roles"; warning and success text use `yellow-950` and
-   `green-950`.
+   `green-950`. 950 is the darkest step and sits after `shade`; the
+   names keep their order (Tim, 2026-12-16).
 3. **Names and structure:** follow Figma's `colour/semantic` pattern,
    `<group>/<slot>` with five slots; `semantic.json` writes them as
    `<group>-<slot>`. Add a `success/` group. Info reuses `primary/`.
@@ -177,7 +178,14 @@ Add to `"colors"` in `systems/formsflow/src/semantic.json`.
 
 In `src/DESIGN.prose.md`, add the nine `950` steps to the
 **Primitive ramp values** block (the `prose-ramp` check compares it with the
-export).
+export). Below that block, add one line: "950 is the darkest step;
+on hue ramps it sits after `shade`."
+
+Keep the ramp order 50, 100, 300, 500, 700, 900, shade, 950. Renaming the
+steps so the numbers sort by darkness (today's `shade` becoming `950`) was
+considered and set aside: `indigo-shade` would change colour, and the
+decisions and documents that name it as #1529C4 would quietly point at a
+different indigo.
 
 Then, under the semantic roles list in `## Colors`, add one line per group
 saying where it's used and what each slot is for, plus the two rules from
