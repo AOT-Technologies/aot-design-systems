@@ -40,8 +40,8 @@ states. Contrast is against `gray-white`.
 | Group | surface | outline | selected | fill | shade (text) |
 | --- | --- | --- | --- | --- | --- |
 | `critical/` | `pink-100` | `pink-300` | `pink-500` | `pink-900` (4.66:1) | `pink-shade` (6.92:1) |
-| `warning/` | `yellow-100` | `yellow-300` | `yellow-500` | `yellow-shade` (3.11:1) | `yellow-950` #855B00 (6.01:1), **new** |
-| `success/` (new group) | `green-100` | `green-300` | `green-500` | `green-shade` (4.10:1) | `green-950` #007147 (6.08:1), **new** |
+| `warning/` | `yellow-100` | `yellow-300` | `yellow-500` | `yellow-shade` (3.11:1) | `yellow-950` #805D00 (6.03:1), **new** |
+| `success/` (new group) | `green-100` | `green-300` | `green-500` | `green-shade` (4.10:1) | `green-950` #00714A (6.07:1), **new** |
 | `error/` | each slot aliases the same `critical/` slot (pink) | | | | |
 | `primary/` (also info) | unchanged: `indigo-50` | `indigo-300` | `indigo-500` | `indigo-900` | `indigo-shade` |
 
@@ -54,9 +54,13 @@ Why each choice:
 - **Status surfaces use the 100 step, not 50.** A 50 tint is barely visible
   on white (`pink-50` is 1.06:1), so a pill on a card would hardly show.
   `primary/surface` stays `indigo-50` for selected rows and info.
-- **The new 950 steps** keep each family's OKLCH hue and chroma, darkened
-  until text reaches about 6:1 on white, so it stays above 4.5:1 on the
-  family's 100 tint (5.63:1 yellow, 5.56:1 green).
+- **A new 950 step on every hue ramp.** Every ramp gets one, not only
+  yellow and green, so the ramps keep the same steps (`gray` already has
+  `gray-950`). Rule: each 950 keeps its family's OKLCH hue and chroma
+  (chroma lowered only where needed to stay in sRGB), at whichever is darker:
+  OKLCH lightness 0.08 below its `shade`, or the lightness where it reaches
+  6:1 on white. So every 950 is at least one step darker than its shade and
+  stays above 4.5:1 on its family's 100 tint.
 - **Info** uses `primary/`; it needs no group of its own.
 - **`error/` aliases `critical/`.** Use `error/` for a failure or validation
   message and `critical/` for a status's severity; they share one colour, as
@@ -80,8 +84,9 @@ Made by Tim, 2026-12-16.
 
 1. **Hues:** critical is pink and warning is yellow, for the shared-foundation
    reason in "Why". `red` stays free.
-2. **Text steps:** add a `950` step to `yellow` and `green` for warning and
-   success text.
+2. **Text steps:** add a `950` step to every hue ramp, by the rule in
+   "Proposed roles"; warning and success text use `yellow-950` and
+   `green-950`.
 3. **Names and structure:** follow Figma's `colour/semantic` pattern,
    `<group>/<slot>` with five slots; `semantic.json` writes them as
    `<group>-<slot>`. Add a `success/` group. Info reuses `primary/`.
@@ -109,10 +114,25 @@ Made by Tim, 2026-12-16.
    - `error/*`: re-point each slot from `orange` to the matching `critical/`
      variable (`error/surface` → `critical/surface`, and so on).
    - `primary/*`: unchanged.
-2. Add `950` to the `yellow` ramp (#855B00) and the `green` ramp (#007147)
-   in the `colour` collection, then export `tokens/variables.json`.
-3. Check: the new export has `yellow-950` #855B00 and `green-950` #007147,
-   and every other primitive named in the table with the same hex values.
+2. In the `colour` collection, add a `950` step to each hue ramp, then
+   export `tokens/variables.json`:
+
+   | Ramp | 950 | On white | On its 100 | ΔE from shade |
+   | --- | --- | --- | --- | --- |
+   | yellow | #805D00 | 6.03 | 5.65 | 16.3 |
+   | red | #7C000B | 11.28 | 9.66 | 8.1 |
+   | blue | #015577 | 8.18 | 7.27 | 8.0 |
+   | indigo | #0D00A3 | 13.58 | 11.49 | 8.1 |
+   | green | #00714A | 6.07 | 5.55 | 9.3 |
+   | orange | #8C5701 | 6.04 | 5.63 | 15.3 |
+   | cyan | #026886 | 6.31 | 5.70 | 8.2 |
+   | purple | #6601A0 | 10.11 | 8.72 | 8.1 |
+   | pink | #8D0134 | 9.60 | 8.19 | 8.2 |
+
+   `gray` is unchanged: it already has `gray-950`. The `ai` gradient is
+   not changed here.
+3. Check: the new export has each 950 above with that hex, and every other
+   primitive named in this request with the same hex values.
 
 ## Part B: source edits
 
@@ -150,7 +170,7 @@ Add to `"colors"` in `systems/formsflow/src/semantic.json`.
 `primary` and `primary-hover` already cover `primary/fill` and
 `primary/shade`; `primary-fill` is added so every group has the same slots.
 
-In `src/DESIGN.prose.md`, add the two `950` steps to the
+In `src/DESIGN.prose.md`, add the nine `950` steps to the
 **Primitive ramp values** block (the `prose-ramp` check compares it with the
 export).
 
@@ -165,7 +185,7 @@ severity; they share one colour.
 1. `make build SYSTEM=formsflow`.
 2. `make verify`: every check passes for every system.
 3. `git diff systems/formsflow/DESIGN.md`. Expect only the new colour roles in
-   the front matter, the two `950` steps and the new prose lines.
+   the front matter, the nine `950` steps and the new prose lines.
 
 ## Part D: record
 
