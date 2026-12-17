@@ -3,6 +3,13 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-17 [repo] CLAUDE.md names the current upstream token files
+
+- The AOT upstream-values line in `CLAUDE.md` now points to `project/tokens.json`
+  (compiled to `project/tokens.css`). The artifact's 2026-12-16 clean-up archived
+  the old `project/tokens/*.css` files it named.
+- No change to either system's `DESIGN.md`, so no release.
+
 ## 2026-12-17 [aot] SLED360 naming, brand shapes and mono labels
 
 - SLED360 is the one exception to lowercase product names. It keeps its
