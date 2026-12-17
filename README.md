@@ -29,20 +29,21 @@ that loads the brand's `DESIGN.md` before UI or copy work.
 
 ### Claude, Cowork and Claude Code (AOT Team plan)
 
-Install the plugin for your brand from **Customize > Plugins** on claude.ai.
-It also reaches Claude Code when you sign in with your claude.ai account
-(Claude Code v2.1.273 or later). You don't need access to this repo.
+**AOT Technologies:** Team members already have access to the
+[AOT Design System](https://claude.ai/artifact/YCmVtamuUv1XR4spQE447N) in
+Claude, so there is no need to install the `aot-design` plugin. Use the design
+system there.
 
-Owner setup, once: **Organization settings > Plugins & skills > Add > Sync
-from GitHub**, choose `AOT-Technologies/aot-design-systems` and leave **Sync
-automatically** on. Set each plugin's availability so people get the brand
-they work on, rather than installing both for everyone. Each merge to `main`
-syncs.
+**formsflow.ai:** install the `formsflow-design` plugin from **Customize >
+Plugins** on claude.ai. It also reaches Claude Code when you sign in with your
+claude.ai account (Claude Code v2.1.273 or later). You don't need access to
+this repo.
 
 ### Claude Code without a claude.ai sign-in
 
 Add the marketplace from GitHub. The repo is public, so git clones it without
-a GitHub account or stored credential.
+a GitHub account or stored credential. If you can't open the AOT Design
+System in Claude, this is how to get the `aot-design` plugin.
 
 ```
 claude plugin marketplace add AOT-Technologies/aot-design-systems
