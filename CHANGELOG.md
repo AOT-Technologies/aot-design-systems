@@ -3,6 +3,14 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-17 [aot] JetBrains Mono for numbers and code only
+
+- JetBrains Mono is now only for numbers, IDs, figures and code snippets. The
+  word "accents" is gone. Words never go in mono, including eyebrows, labels,
+  tags, captions, navigation and button text: use Poppins SemiBold for those.
+- No token values, components or front matter change.
+- Request: `changes/2026-12-17-aot-mono-numbers-code-only.md`.
+
 ## 2026-12-17 [repo] CLAUDE.md names the current upstream token files
 
 - The AOT upstream-values line in `CLAUDE.md` now points to `project/tokens.json`

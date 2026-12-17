@@ -213,9 +213,10 @@ never a monospace fallback.
 - **Poppins** (`h3`, `body`, `caption`, `cta`) — UI and body, the digital-first default. Subheads,
   body and captions are Sentence case; buttons (`cta`) render **UPPERCASE** via `text-transform`
   (write source labels in sentence case, e.g. `New case`).
-- **JetBrains Mono** — numeric and code accents only, used **sparingly** (IDs like `AOT-2048`, SLAs
-  like `99.98%`, deltas like `+12%`), with tabular figures. Never set words in mono: eyebrows,
-  labels, tags and other uppercase text use Poppins SemiBold, keeping their letter-spacing.
+- **JetBrains Mono** — numbers, IDs, figures and code snippets only, used **sparingly** (IDs like
+  `AOT-2048`, SLAs like `99.98%`, deltas like `+12%`), with tabular figures. Never set words in
+  mono, including eyebrows, labels, tags, captions, navigation and button text: use Poppins
+  SemiBold for those, keeping any uppercase and letter-spacing.
 
 ## Layout
 
@@ -282,6 +283,7 @@ border trick: those come out sharp-cornered and off-brand.
   glassmorphism.
 - **Don't** capitalise product names — caseflow, formsflow, m8flow, node-wire and delphi are always
   lowercase. Only the SLED360 product suite keeps its capitals.
-- **Don't** set eyebrows or other words in JetBrains Mono, or redraw the brand shapes.
+- **Don't** set words in JetBrains Mono (eyebrows, labels, tags, captions, navigation or button
+  text), or redraw the brand shapes.
 
 <!-- Source: AOT Technologies Design System, a Design System artifact in Claude (https://claude.ai/artifact/YCmVtamuUv1XR4spQE447N); moved from Claude Design project 875c59c0-39ca-4f76-b742-061041f7f2ac on 2026-11-10. -->
