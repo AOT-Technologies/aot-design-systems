@@ -10,6 +10,19 @@ with its system.
   the old `project/tokens/*.css` files it named.
 - No change to either system's `DESIGN.md`, so no release.
 
+## 2026-12-17 [aot] SLED360 naming, brand shapes and mono labels
+
+- SLED360 is the one exception to lowercase product names. It keeps its
+  capitals, as a product suite. The Don't line now names all five lowercase
+  products.
+- Brand shapes (triangle, circle, plus) must come from the official artwork,
+  either as image files or with their path data copied exactly. Redrawing them
+  gives sharp corners.
+- JetBrains Mono is for numbers and data only. Eyebrows, labels and tags use
+  Poppins SemiBold with their letter-spacing.
+- No token values, components or front matter change.
+- Request: `changes/2026-12-17-aot-sled360-shapes-eyebrows.md`.
+
 ## 2026-11-12 [aot] Upstream reference after the move to Claude
 
 - The source comment in `DESIGN.md` and `system.json` now name the AOT Design
