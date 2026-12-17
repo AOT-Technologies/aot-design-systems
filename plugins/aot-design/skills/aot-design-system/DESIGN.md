@@ -183,10 +183,11 @@ cool low-spread shadows, and lots of white space.
 jargon-heavy or salesy. Address the user as **you**; the product/company is **we**. No exclamation
 marks in product UI, and **no emoji** — iconography is line-icon SVG only.
 
-**Product naming — always lowercase.** AOT's products are stylized in lower case in *all* copy,
-headings, labels and UI, even at the start of a sentence: **caseflow**, **formsflow**,
-**formsflow.ai**, **node-wire**, **m8flow**, **delphi**. Only the company name **AOT Technologies**
-keeps its capitals.
+**Product naming — lowercase, with one exception.** AOT's products are stylized in lower case in
+*all* copy, headings, labels and UI, even at the start of a sentence: **caseflow**, **formsflow**,
+**formsflow.ai**, **node-wire**, **m8flow**, **delphi**. The one exception is the **SLED360**
+product suite, which always keeps its capitals. The company name **AOT Technologies** keeps its
+capitals too.
 
 ## Colors
 
@@ -213,7 +214,8 @@ never a monospace fallback.
   body and captions are Sentence case; buttons (`cta`) render **UPPERCASE** via `text-transform`
   (write source labels in sentence case, e.g. `New case`).
 - **JetBrains Mono** — numeric and code accents only, used **sparingly** (IDs like `AOT-2048`, SLAs
-  like `99.98%`, deltas like `+12%`), with tabular figures.
+  like `99.98%`, deltas like `+12%`), with tabular figures. Never set words in mono: eyebrows,
+  labels, tags and other uppercase text use Poppins SemiBold, keeping their letter-spacing.
 
 ## Layout
 
@@ -246,6 +248,13 @@ button outlines and control rings; the optional accent card adds a 3px sky-blue 
 **Iconography:** thin **line icons**, ~2px stroke, rounded caps/joins, on a 24×24 grid (Lucide-style),
 inlined as SVG with `stroke="currentColor"` so they inherit text colour. Never emoji.
 
+**Brand shapes:** the triangle, circle and plus have softened corners: the triangle's points and
+the plus's arm ends are rounded. Always use the official artwork (the AOT Design System's
+`assets/brand/shape-triangle.svg`, `shape-circle.svg`, `shape-plus.svg` and `aot-logo-icon.svg`),
+placed as images or with their path data copied exactly into an inline SVG and resized with a
+`scale` transform. Never redraw them with a polygon, crossed rectangles, a CSS `clip-path` or a
+border trick: those come out sharp-cornered and off-brand.
+
 ## Components
 
 - **Button** — `variant`: `primary` (sky-blue) · `secondary` (gunmetal) · `outline` · `ghost` ·
@@ -267,10 +276,12 @@ inlined as SVG with `stroke="currentColor"` so they inherit text colour. Never e
 - **Do** build with tokens (`var(--aot-sky-blue)`, `{colors.primary}`, `{rounded.pill}`) rather than
   hard-coded values, and compose the provided components.
 - **Do** put only gunmetal-black or white text on the core colours.
-- **Do** use the real logo and illustration assets instead of redrawing them.
+- **Do** use the real logo, brand shape and illustration assets instead of redrawing them.
 - **Don't** use the complementary palette for UI chrome — it is for brand illustrations only.
 - **Don't** use emoji, exclamation marks in product UI, gradients, photographic washes, or
   glassmorphism.
-- **Don't** capitalise product names — caseflow, formsflow and m8flow are always lowercase.
+- **Don't** capitalise product names — caseflow, formsflow, m8flow, node-wire and delphi are always
+  lowercase. Only the SLED360 product suite keeps its capitals.
+- **Don't** set eyebrows or other words in JetBrains Mono, or redraw the brand shapes.
 
 <!-- Source: AOT Technologies Design System, a Design System artifact in Claude (https://claude.ai/artifact/YCmVtamuUv1XR4spQE447N); moved from Claude Design project 875c59c0-39ca-4f76-b742-061041f7f2ac on 2026-11-10. -->
