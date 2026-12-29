@@ -114,6 +114,18 @@ components:
     typography: "{typography.cta}"
     rounded: "{rounded.pill}"
     padding: "{spacing.md}"
+  button-outline-hover:
+    backgroundColor: "{colors.primary-dark}"
+    textColor: "{colors.on-secondary}"
+  button-outline-inverse:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.on-secondary}"
+    typography: "{typography.cta}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.md}"
+  button-outline-inverse-hover:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
   button-ghost:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text-primary}"
@@ -276,7 +288,8 @@ Shadows are **cool, gunmetal-tinted and low-spread**. Resting cards use `{shadow
 
 **Motion** is quick and understated: 120ms / 200ms / 320ms durations with `ease-standard`
 (`cubic-bezier(.4,0,.2,1)`) and `ease-out` (`cubic-bezier(.16,1,.3,1)`). Buttons scale to `0.97` on
-press. On hover, primary buttons use `{colors.primary-hover}`; other variants
+press. On hover, primary buttons use `{colors.primary-hover}`; outline buttons fill with their border
+colour and the label inverts; other variants
 darken ~6%; icon-buttons scale to `0.92`; modals fade + scale from `0.96`. No
 bounces, no infinite loops.
 
@@ -285,7 +298,8 @@ bounces, no infinite loops.
 Rounding is soft, echoing the geometry of the icon: `xs` 4px, `sm` 8px, `md` 10px (chips/swatches),
 `lg` 16px (cards/fields), `xl` 24px, and full `pill` (999px) on buttons and badges. Avatars and
 status dots are circular (50%). Borders are 1px hairlines (`#D7DBDE`) for cards and dividers, 2px for
-button outlines and control rings. Form controls use a darker `#7E878C` border so they stay visible; the optional accent card adds a 3px sky-blue top border.
+button outlines and control rings. Outline buttons use a `{colors.primary-dark}` border on light surfaces
+and `{colors.primary}` on dark. Form controls use a darker `#7E878C` border so they stay visible; the optional accent card adds a 3px sky-blue top border.
 
 **Iconography:** thin **line icons**, ~2px stroke, rounded caps/joins, on a 24×24 grid (Lucide-style),
 inlined as SVG with `stroke="currentColor"` so they inherit text colour. Never emoji.
@@ -299,8 +313,9 @@ border trick: those come out sharp-cornered and off-brand.
 
 ## Components
 
-- **Button** — `variant`: `primary` (sky-blue) · `secondary` (gunmetal) · `outline` · `ghost` ·
-  `danger` (raspberry); `size`: `sm | md | lg`; `block`, `startIcon`, `endIcon`. Labels UPPERCASE.
+- **Button** — `variant`: `primary` (sky-blue) · `secondary` (gunmetal) · `outline` ·
+  `outline-inverse` (for dark surfaces) · `ghost` · `danger` (raspberry); `size`: `sm | md | lg`;
+  `block`, `startIcon`, `endIcon`. Labels UPPERCASE. Outline buttons have no fill at rest.
 - **IconButton** — icon-only action control.
 - **Forms** — **Input** (`label`, `hint`, `error` → raspberry border, `size`, `startIcon`,
   `endIcon`), plus **Textarea**, **Select**, **Checkbox**, **Radio**, **Switch**.

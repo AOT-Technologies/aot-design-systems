@@ -3,6 +3,15 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-29 [aot] Outline button border, hover and dark version
+
+- Outline buttons use a 2px `primary-dark` border on light surfaces.
+- New `button-outline-inverse` for dark surfaces, with a sky-blue border and
+  white label.
+- **Changed:** on hover, outline buttons fill with their border colour and the
+  label inverts, instead of darkening by about 6%.
+- Request: `changes/2026-11-17-aot-outlined-button.md`.
+
 ## 2026-12-29 [aot] Dark blue for accent words in headings
 
 - New `primary-dark` colour (`#1A6E8E`), a darker sky-blue for light surfaces,
