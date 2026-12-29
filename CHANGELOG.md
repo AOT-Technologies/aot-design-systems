@@ -3,6 +3,19 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-29 [aot] Status text colours, control borders and focus ring
+
+- New `info-text`, `success-text`, `warning-text` and `error-text` colours for
+  status text and icons on light surfaces. The brand hues stay for fills and
+  dots.
+- **Changed:** `shadows.focus` is now a 2px gunmetal ring with a 2px white gap,
+  not a translucent sky-blue ring. New `shadows.focus-inverse` for dark
+  surfaces.
+- Form controls use a darker `#7E878C` border.
+- New soft badge components for info, success, warning and error.
+- New rule: never show a status by colour alone.
+- Request: `changes/2026-12-29-aot-status-text-borders-focus.md`.
+
 ## 2026-12-29 [aot] Missing spacing steps and the 12px type size
 
 - New spacing steps, already in the AOT Design System artifact: `space-3`
