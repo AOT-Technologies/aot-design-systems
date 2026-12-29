@@ -3,6 +3,56 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-29 [aot] Status text colours, control borders and focus ring
+
+- New `info-text`, `success-text`, `warning-text` and `error-text` colours for
+  status text and icons on light surfaces. The brand hues stay for fills and
+  dots.
+- **Changed:** `shadows.focus` is now a 2px gunmetal ring with a 2px white gap,
+  not a translucent sky-blue ring. New `shadows.focus-inverse` for dark
+  surfaces.
+- Form controls use a darker `#7E878C` border.
+- New soft badge components for info, success, warning and error.
+- New rule: never show a status by colour alone.
+- Request: `changes/2026-12-29-aot-status-text-borders-focus.md`.
+
+## 2026-12-29 [aot] Missing spacing steps and the 12px type size
+
+- New spacing steps, already in the AOT Design System artifact: `space-3`
+  (12px), `space-5` (20px), `space-10` (40px), `space-20` (80px) and `space-24`
+  (96px). `xs` to `3xl` are unchanged.
+- New `text-xs` type size (12px), for dense product UI only, never for body
+  text. Nothing goes smaller.
+- Request: `changes/2026-12-29-aot-spacing-steps-and-12px-type.md`.
+
+## 2026-12-17 [aot] JetBrains Mono for numbers and code only
+
+- JetBrains Mono is now only for numbers, IDs, figures and code snippets. The
+  word "accents" is gone. Words never go in mono, including eyebrows, labels,
+  tags, captions, navigation and button text: use Poppins SemiBold for those.
+- No token values, components or front matter change.
+- Request: `changes/2026-12-17-aot-mono-numbers-code-only.md`.
+
+## 2026-12-17 [repo] CLAUDE.md names the current upstream token files
+
+- The AOT upstream-values line in `CLAUDE.md` now points to `project/tokens.json`
+  (compiled to `project/tokens.css`). The artifact's 2026-12-16 clean-up archived
+  the old `project/tokens/*.css` files it named.
+- No change to either system's `DESIGN.md`, so no release.
+
+## 2026-12-17 [aot] SLED360 naming, brand shapes and mono labels
+
+- SLED360 is the one exception to lowercase product names. It keeps its
+  capitals, as a product suite. The Don't line now names all five lowercase
+  products.
+- Brand shapes (triangle, circle, plus) must come from the official artwork,
+  either as image files or with their path data copied exactly. Redrawing them
+  gives sharp corners.
+- JetBrains Mono is for numbers and data only. Eyebrows, labels and tags use
+  Poppins SemiBold with their letter-spacing.
+- No token values, components or front matter change.
+- Request: `changes/2026-12-17-aot-sled360-shapes-eyebrows.md`.
+
 ## 2026-11-12 [aot] Upstream reference after the move to Claude
 
 - The source comment in `DESIGN.md` and `system.json` now name the AOT Design
