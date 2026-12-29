@@ -5,6 +5,7 @@ description: Brand and product design system for AOT Technologies.
 colors:
   primary: "#36C5F0"          # sky-blue — signature, the triangle
   primary-hover: "#33B9E2"    # sky-blue darkened 6% — primary button hover
+  primary-dark: "#1A6E8E"     # darker sky-blue for light surfaces — heading accents
   on-primary: "#2C373C"       # gunmetal text on sky/amber
   secondary: "#2C373C"        # gunmetal — dark surfaces & solid controls
   on-secondary: "#FFFFFF"
@@ -88,6 +89,10 @@ shadows:
   focus: "0 0 0 2px #FFFFFF, 0 0 0 4px #2C373C"
   focus-inverse: "0 0 0 2px #2C373C, 0 0 0 4px #FFFFFF"
 components:
+  heading-accent:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-dark}"
+    typography: "{typography.h1}"
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
@@ -234,6 +239,9 @@ core colours. The complementary palette (blue-ncs `#2F8AB7`, mid-blue `#78D7DD`,
 pink `#F6BBC1`, orange `#FFA100`, yellow-crayola `#FFD57E`) is reserved **for brand illustrations
 only — never for UI chrome**, so it is intentionally not exposed as UI tokens above.
 
+Sky-blue is too light for text on light surfaces. For accent words in headings there, use the darker
+`{colors.primary-dark}`; on dark surfaces, use `{colors.primary}`.
+
 ## Typography
 
 Three families, each with a clear job. Fallback for Aron & Poppins is **"Helvetica Neue", Arial** —
@@ -312,6 +320,7 @@ border trick: those come out sharp-cornered and off-brand.
 - **Do** put only gunmetal-black or white text on the core colours.
 - **Do** use the real logo, brand shape and illustration assets instead of redrawing them.
 - **Don't** use the complementary palette for UI chrome — it is for brand illustrations only.
+- **Don't** set sky-blue text on light surfaces. Use `{colors.primary-dark}` for heading accents.
 - **Don't** use emoji, exclamation marks in product UI, gradients, photographic washes, or
   glassmorphism.
 - **Don't** capitalise product names — caseflow, formsflow, m8flow, node-wire and delphi are always
