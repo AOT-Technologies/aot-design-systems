@@ -3,7 +3,7 @@
 - **ID:** 2026-12-29-aot-status-text-borders-focus
 - **System:** aot
 - **Requested by:** Tim
-- **Status:** pending (Part A, the change in the AOT Design System artifact, comes first)
+- **Status:** applied (2026-12-29)
 - **Touches:** `systems/aot/DESIGN.md` (front matter and prose)
 
 ## Why
@@ -70,9 +70,10 @@ Read from `project/tokens.json` and `project/components/bundle.js`, version
 Previews of each decision are in
 `changes/images/2026-12-29-aot-status-text-borders-focus/`.
 
-## Part A: upstream change (a person does this first)
+## Part A: upstream change (done 2026-12-29)
 
-In the AOT Design System artifact in Claude.
+Made in the AOT Design System artifact in Claude by Tim, then checked read-only by
+Claude Code on 2026-12-29 (version `1798578846-770b`).
 
 **A1. `project/tokens.json`: add these tokens.**
 

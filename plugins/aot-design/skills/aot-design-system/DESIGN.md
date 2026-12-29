@@ -20,6 +20,10 @@ colors:
   success-surface: "#E4F5EE"
   warning-surface: "#FCF3DE"
   error-surface: "#FCE2EA"
+  info-text: "#1A6E8E"        # status text & icons on light surfaces
+  success-text: "#00714A"
+  warning-text: "#805D00"
+  error-text: "#AF1746"
 typography:
   h1:
     fontFamily: Aron
@@ -81,7 +85,8 @@ shadows:
   sm: "0 1px 3px rgba(44, 55, 60, 0.08), 0 1px 2px rgba(44, 55, 60, 0.06)"
   md: "0 4px 12px rgba(44, 55, 60, 0.08), 0 2px 4px rgba(44, 55, 60, 0.05)"
   lg: "0 12px 32px rgba(44, 55, 60, 0.12), 0 4px 8px rgba(44, 55, 60, 0.06)"
-  focus: "0 0 0 3px rgba(54, 197, 240, 0.35)"
+  focus: "0 0 0 2px #FFFFFF, 0 0 0 4px #2C373C"
+  focus-inverse: "0 0 0 2px #2C373C, 0 0 0 4px #FFFFFF"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
@@ -152,6 +157,22 @@ components:
     textColor: "{colors.on-primary}"
     typography: "{typography.caption}"
     rounded: "{rounded.pill}"
+  badge-info-soft:
+    backgroundColor: "{colors.info-surface}"
+    textColor: "{colors.info-text}"
+    rounded: "{rounded.pill}"
+  badge-success-soft:
+    backgroundColor: "{colors.success-surface}"
+    textColor: "{colors.success-text}"
+    rounded: "{rounded.pill}"
+  badge-warning-soft:
+    backgroundColor: "{colors.warning-surface}"
+    textColor: "{colors.warning-text}"
+    rounded: "{rounded.pill}"
+  badge-error-soft:
+    backgroundColor: "{colors.error-surface}"
+    textColor: "{colors.error-text}"
+    rounded: "{rounded.pill}"
   alert-info:
     backgroundColor: "{colors.info-surface}"
     textColor: "{colors.text-primary}"
@@ -205,6 +226,8 @@ surfaces.
 
 Semantic status colours reuse the brand hues — success = sea-green, warning = yellow-red, error =
 raspberry, info = blue-ncs — each paired with a soft surface tint (`*-surface`) for alert backgrounds.
+Use the brand hues for fills and dots only. For status text and icons on light surfaces, use the
+darker `*-text` colours. Never show a status by colour alone: pair it with an icon or a label.
 
 **Rule from the brand book:** only **gunmetal-black (`on-primary`) or white** text may sit on the
 core colours. The complementary palette (blue-ncs `#2F8AB7`, mid-blue `#78D7DD`, red `#921D21`,
@@ -238,8 +261,9 @@ textures — the flat vector brand illustrations supply colour and personality. 
 ## Elevation & Depth
 
 Shadows are **cool, gunmetal-tinted and low-spread**. Resting cards use `{shadows.xs}`/`{shadows.sm}`; overlays and hovers lift to
-`{shadows.md}`/`{shadows.lg}`. Focus is a **3px sky-blue ring**
-(`{shadows.focus}`). Use these values exactly. No warm or heavy drop shadows, no glassmorphism. A
+`{shadows.md}`/`{shadows.lg}`. Focus is a **2px gunmetal ring with a
+2px white gap** (`{shadows.focus}`) on every focusable control; on dark surfaces, use
+`{shadows.focus-inverse}`. Use these values exactly. No warm or heavy drop shadows, no glassmorphism. A
 `rgba(44,55,60,.35–.4)` gunmetal scrim sits behind modals and slide-overs; interactive cards lift 2px.
 
 **Motion** is quick and understated: 120ms / 200ms / 320ms durations with `ease-standard`
@@ -253,7 +277,7 @@ bounces, no infinite loops.
 Rounding is soft, echoing the geometry of the icon: `xs` 4px, `sm` 8px, `md` 10px (chips/swatches),
 `lg` 16px (cards/fields), `xl` 24px, and full `pill` (999px) on buttons and badges. Avatars and
 status dots are circular (50%). Borders are 1px hairlines (`#D7DBDE`) for cards and dividers, 2px for
-button outlines and control rings; the optional accent card adds a 3px sky-blue top border.
+button outlines and control rings. Form controls use a darker `#7E878C` border so they stay visible; the optional accent card adds a 3px sky-blue top border.
 
 **Iconography:** thin **line icons**, ~2px stroke, rounded caps/joins, on a 24×24 grid (Lucide-style),
 inlined as SVG with `stroke="currentColor"` so they inherit text colour. Never emoji.
