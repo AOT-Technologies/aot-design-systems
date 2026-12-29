@@ -54,6 +54,8 @@ typography:
     fontWeight: 600
     lineHeight: 1
     letterSpacing: 0.06em
+  text-xs:
+    fontSize: 0.75rem         # 12px — supporting size, not a full role
 rounded:
   xs: 4px
   sm: 8px
@@ -69,6 +71,11 @@ spacing:
   xl: 32px
   2xl: 48px
   3xl: 64px
+  space-3: 12px             # in-between steps keep their upstream names
+  space-5: 20px
+  space-10: 40px
+  space-20: 80px
+  space-24: 96px
 shadows:
   xs: "0 1px 2px rgba(44, 55, 60, 0.06)"
   sm: "0 1px 3px rgba(44, 55, 60, 0.08), 0 1px 2px rgba(44, 55, 60, 0.06)"
@@ -212,7 +219,8 @@ never a monospace fallback.
 - **Aron** (`h1`, `h2`) — display headings, branded print, emphasis. Title Case.
 - **Poppins** (`h3`, `body`, `caption`, `cta`) — UI and body, the digital-first default. Subheads,
   body and captions are Sentence case; buttons (`cta`) render **UPPERCASE** via `text-transform`
-  (write source labels in sentence case, e.g. `New case`).
+  (write source labels in sentence case, e.g. `New case`). `text-xs` is a supporting size for dense
+  product UI only, never for body text. It's the smallest size: don't go below it.
 - **JetBrains Mono** — numbers, IDs, figures and code snippets only, used **sparingly** (IDs like
   `AOT-2048`, SLAs like `99.98%`, deltas like `+12%`), with tabular figures. Never set words in
   mono, including eyebrows, labels, tags, captions, navigation and button text: use Poppins
@@ -220,7 +228,8 @@ never a monospace fallback.
 
 ## Layout
 
-Spacing follows an **8-point grid** (`spacing.xs` 4px → `spacing.3xl` 64px). Layouts breathe: default
+Spacing follows an **8-point grid** (`spacing.xs` → `spacing.3xl`). Use the `spacing.space-*` steps
+when a layout needs a size between or beyond those. Layouts breathe: default
 card padding is `lg` (24px) and screen padding is `xl` (32px). App canvases and table headers sit on
 `surface-sunken`; everything else is clean white `surface`. No gradients, photographic hero washes or
 textures — the flat vector brand illustrations supply colour and personality. Layout containers:

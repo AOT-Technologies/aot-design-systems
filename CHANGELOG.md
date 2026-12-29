@@ -3,6 +3,15 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-29 [aot] Missing spacing steps and the 12px type size
+
+- New spacing steps, already in the AOT Design System artifact: `space-3`
+  (12px), `space-5` (20px), `space-10` (40px), `space-20` (80px) and `space-24`
+  (96px). `xs` to `3xl` are unchanged.
+- New `text-xs` type size (12px), for dense product UI only, never for body
+  text. Nothing goes smaller.
+- Request: `changes/2026-12-29-aot-spacing-steps-and-12px-type.md`.
+
 ## 2026-12-17 [aot] JetBrains Mono for numbers and code only
 
 - JetBrains Mono is now only for numbers, IDs, figures and code snippets. The
