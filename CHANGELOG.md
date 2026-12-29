@@ -3,6 +3,13 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-29 [aot] Dark blue for accent words in headings
+
+- New `primary-dark` colour (`#1A6E8E`), a darker sky-blue for light surfaces,
+  and a `heading-accent` component that uses it.
+- New rule: don't set sky-blue text on light surfaces.
+- Request: `changes/2026-11-18-aot-headline-accent-blue.md`.
+
 ## 2026-12-29 [aot] Status text colours, control borders and focus ring
 
 - New `info-text`, `success-text`, `warning-text` and `error-text` colours for
