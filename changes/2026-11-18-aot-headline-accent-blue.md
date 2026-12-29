@@ -3,9 +3,9 @@
 - **ID:** 2026-11-18-aot-headline-accent-blue
 - **System:** aot
 - **Requested by:** Tim
-- **Status:** draft
-- **Touches:** `systems/aot/DESIGN.md` (Colors prose and Do's and Don'ts;
-  possibly a new colour token and component, depending on Decision 3)
+- **Status:** pending (Part A, the change in the AOT Design System artifact, comes first)
+- **Touches:** `systems/aot/DESIGN.md` (new colour `primary-dark` and
+  component `heading-accent`; Colors prose; Do's and Don'ts)
 
 ## Why
 
@@ -14,8 +14,7 @@ light backgrounds, sky-blue `#36C5F0` (`colors.primary`) fails contrast as
 text, even at headline sizes. The brand wants to keep a blue accent, so it
 needs a blue that passes.
 
-**Where this came from.** The November 2026 website audit (finding F-29 in
-the [website audit tracker](https://claude.ai/artifact/VFDRASQMGpD2AgJ9cAnfSZ))
+**Where this came from.** The November 2026 website audit (finding F-29)
 measured coloured text on aot-technologies.com at 1440px on 16 November 2026.
 Sky-blue accent words fail on every light background the site uses:
 
@@ -57,99 +56,112 @@ So a blue that only reaches 3:1 can be recorded in the prose, but not as a
 front-matter token. A front-matter token needs at least 4.5:1 on each light
 background it's used on.
 
+**What changed on 2026-12-29.** Request
+`2026-12-29-aot-status-text-borders-focus` added `#1A6E8E` as `info-text`. Its
+hue (197°) is almost the same as sky-blue's (194°), and it passes 4.5:1 on
+every light AOT surface. So the accent no longer needs a new colour value, an
+exception to the illustration-only rule, or a prose-only record.
+
 ## Decisions
 
-1. **Keep a blue accent for headline words on light backgrounds**, rather
-   than switching them to gunmetal. Made by Tim on 2026-11-18.
-2. **Open: which blue.** The person making the upstream change sets the
-   exact value. For reference, these are calculated thresholds, not
-   proposals:
+All made by Tim.
+
+1. **Keep a blue accent for headline words on light backgrounds**, rather than
+   switching them to gunmetal (2026-11-18).
+2. **The blue is `#1A6E8E`** (2026-12-29).
 
    | Option | Value | White | `#F9F9F9` | `#ECEDEF` |
    | --- | --- | --- | --- | --- |
-   | (a) Complementary blue, existing | `#2F8AB7` | 3.86:1 | 3.67:1 | 3.30:1 |
-   | (b) Darker sky-blue, same hue (194°) and saturation, passing 3:1 everywhere | about `#0E93BB` or darker | 3.55:1 | 3.38:1 | 3.03:1 |
-   | (c) Darker sky-blue, same hue, passing 4.5:1 everywhere | about `#0B7494` or darker | 5.33:1 | 5.06:1 | 4.55:1 |
+   | **Chosen: AOT's dark blue** | `#1A6E8E` | 5.73:1 | 5.44:1 | 4.89:1 |
+   | Complementary blue | `#2F8AB7` | 3.86:1 | 3.67:1 | 3.30:1 |
+   | New darker sky-blue | `#0E93BB` | 3.55:1 | 3.38:1 | 3.03:1 |
 
-   Option (a) changes the hue and saturation noticeably. Options (b) and (c)
-   keep the sky-blue character but are new colours.
-3. **Open: how `DESIGN.md` records it.**
-   - (i) A prose rule only: name the colour in the Colors section for accent
-     words in large headings. This works for (a), (b) or (c).
-   - (ii) A front-matter colour token, used by a new heading-accent
-     component. This needs option (c) or another blue that reaches 4.5:1 on
-     every light background. The token and component names are part of the
-     decision.
-4. **Open, only for option (a): the illustration-only rule.** Using the
-   complementary blue for headline text needs an exception to the rule that
-   the complementary palette is for illustrations only.
+3. **Record it as its own colour token**, separate from `info-text`, so that
+   changing one doesn't change the other (2026-12-29). The name is
+   `primary-dark`: the darker partner of `primary`, for light surfaces.
+   `accent-text` was considered, but `accent` is already sea-green.
+4. **No exception to the illustration-only rule.** The complementary blue isn't
+   used.
+
+Request `2026-11-17-aot-outlined-button` also uses `primary-dark`, so apply this
+request first.
 
 ## Part A: upstream change (a person does this first)
 
-Depends on Decisions 2 to 4. In the AOT Design System artifact in Claude:
-
-- `project/tokens/colors.css`: for options (b) and (c), add the new colour
-  with its exact value, plus a semantic alias for headline accent text. For
-  option (a), add the alias pointing to `--aot-blue-ncs`.
-- `project/README.md`, Visual foundations → Colour: add the rule for accent
-  words in headlines. For option (a), note the exception to the
-  illustration-only rule.
-- `project/guidelines/colors-primary.html` or `colors-complementary.html`:
-  show the new colour or the exception.
-
-Record the exact values here:
+In the AOT Design System artifact in Claude:
 
 | Item | Value |
 | --- | --- |
-| Headline accent colour | `<per Decision 2>` |
-| Upstream variable name | `<per Decision 3>` |
-| Contrast on white, `#F9F9F9` and `#ECEDEF` | `<measured after Decision 2>` |
+| `project/tokens.json`: new colour `color-brand-dark` | `#1A6E8E` |
+| Its usage note | "Darker sky-blue for light surfaces: accent words in headings. Use color-brand on dark surfaces." |
 
-**Claude Code checks before going further.** Stop and report if any check
-fails:
+- `project/README.md`, Visual foundations → Colour, add: "Sky-blue is too light
+  for text on light surfaces. For accent words in headings there, use the darker
+  `--color-brand-dark`."
 
-- No `<…>` placeholder remains in Part A or Part B.
-- The chosen colour reaches at least 3:1 on white, `#F9F9F9` and `#ECEDEF`
-  (4.5:1 if Decision 3 is (ii)).
-- The value in Part B matches upstream `colors.css` exactly.
+`DESIGN.md` calls this colour `primary-dark`, as it already calls
+`color-brand` `primary`.
+
+**Claude Code checks before going further.** Stop and report if the value,
+usage note or README line doesn't match.
 
 ## Part B: source edits (`systems/aot/DESIGN.md`)
 
-To be finished once the decisions are made. Each find string below matches
-exactly once (checked 2026-11-18).
+Each find string matches exactly once (checked 2026-12-29).
 
-**B1. Colour token** (only if Decision 3 is (ii)). Find:
+**B1. Colour token.** Find:
 ```
   primary-hover: "#33B9E2"    # sky-blue darkened 6% — primary button hover
 ```
-Replace: `<the same line, then the new token on the next line, per Decisions 2 and 3>`
+Replace:
+```
+  primary-hover: "#33B9E2"    # sky-blue darkened 6% — primary button hover
+  primary-dark: "#1A6E8E"     # darker sky-blue for light surfaces — heading accents
+```
 
-**B2. Heading-accent component** (only if Decision 3 is (ii)). Find:
+**B2. Heading accent component.** Find:
 ```
 components:
   button-primary:
 ```
-Replace: `<"components:", the new component (backgroundColor "{colors.surface}", textColor the new token, typography "{typography.h1}"), then "  button-primary:">`
+Replace:
+```
+components:
+  heading-accent:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-dark}"
+    typography: "{typography.h1}"
+  button-primary:
+```
 
 **B3. Colors prose.** Find:
 ```
 only — never for UI chrome**, so it is intentionally not exposed as UI tokens above.
 ```
-Replace: `<the same line, then a new paragraph: sky-blue fails as text on light backgrounds; for accent words in large headings (24px or more, or 18.66px or more in bold) on white, #F9F9F9 or surface-muted, use the chosen colour; never for body text. For option (a), also the exception to the illustration-only rule.>`
+Replace:
+```
+only — never for UI chrome**, so it is intentionally not exposed as UI tokens above.
+
+Sky-blue is too light for text on light surfaces. For accent words in headings there, use the darker
+`{colors.primary-dark}`; on dark surfaces, use `{colors.primary}`.
+```
 
 **B4. Do's and Don'ts.** Find:
 ```
 - **Don't** use the complementary palette for UI chrome — it is for brand illustrations only.
 ```
-Replace: `<the same line (with the exception, for option (a)), then: "- **Don't** set sky-blue text on light backgrounds; use <the chosen colour> for accent words in large headings.">`
+Replace:
+```
+- **Don't** use the complementary palette for UI chrome — it is for brand illustrations only.
+- **Don't** set sky-blue text on light surfaces. Use `{colors.primary-dark}` for heading accents.
+```
 
 ## Part C: build and verify
 
 1. `make build SYSTEM=aot` (refreshes the plugin copy of `DESIGN.md`).
 2. `make verify`: every check passes for every system. In particular, no
    `orphaned-tokens` or `contrast-ratio` warnings.
-3. `git diff systems/aot/DESIGN.md`. Expect exactly: the B1 to B4 edits that
-   the decisions call for. Report anything else. The plugin copy under
+3. `git diff systems/aot/DESIGN.md`. Expect exactly: the B1 to B4 edits. Report anything else. The plugin copy under
    `plugins/aot-design/` should show the same diff.
 
 ## Part D: record
@@ -160,10 +172,10 @@ Replace: `<the same line (with the exception, for option (a)), then: "- **Don't*
 
 ## Out of scope
 
-- Amber accent words on light backgrounds (also F-29). No existing yellow
-  passes, and that's a separate decision.
-- The other F-29 colour pairs. They're fixed on the website with existing
-  colours (developer brief, Ticket 5).
+- Any change to the website.
+- Amber accent words on light backgrounds. No existing yellow passes, and
+  that's a separate decision.
 - Sky-blue on dark backgrounds, which passes.
+- Link text, which has its own colour.
 - Changing the linter or `make verify` to apply 3:1 to large text.
 - formsflow.ai: a separate system with its own colours. Not affected.
