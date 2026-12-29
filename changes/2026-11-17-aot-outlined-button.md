@@ -3,7 +3,7 @@
 - **ID:** 2026-11-17-aot-outlined-button
 - **System:** aot
 - **Requested by:** Tim
-- **Status:** pending (Part A, the change in the AOT Design System artifact, comes first)
+- **Status:** applied (2026-12-29)
 - **Touches:** `systems/aot/DESIGN.md` (three new button components;
   Elevation & Depth, Shapes and Components prose)
 
@@ -94,7 +94,10 @@ All made by Tim on 2026-12-29.
 `#1A6E8E` is the `primary-dark` colour added by request
 `2026-11-18-aot-headline-accent-blue`. **Apply that request first.**
 
-## Part A: upstream change (a person does this first)
+## Part A: upstream change (done 2026-12-29)
+
+Made in the AOT Design System artifact by Tim, then checked read-only by
+Claude Code (version `1798585038-f7fd`).
 
 In the AOT Design System artifact in Claude, change the Button component:
 
