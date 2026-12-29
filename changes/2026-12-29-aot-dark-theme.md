@@ -3,8 +3,7 @@
 - **ID:** 2026-12-29-aot-dark-theme
 - **System:** aot
 - **Requested by:** Tim
-- **Status:** pending (Part A, the change in the AOT Design System artifact, comes
-  first)
+- **Status:** applied (2026-12-29)
 - **Touches:** `systems/aot/DESIGN.md` (front matter and prose)
 
 ## Why
@@ -43,9 +42,7 @@ Read from the AOT Design System artifact, version `1798585038-f7fd`:
    considered.
 
 Previews are in `changes/images/2026-12-29-aot-dark-theme/`: the three directions
-as mock-ups, and the components with the changes in Part A. In the component
-previews, Checkbox and Radio are corrected to show as selected (see "Out of
-scope").
+as mock-ups, and the components with the changes in Part A.
 
 ### Contrast
 
@@ -66,7 +63,10 @@ Text needs 4.5:1. Control borders need 3:1.
 The one miss is placeholder text on the muted surface, where fields don't
 normally sit.
 
-## Part A: upstream change (a person does this first)
+## Part A: upstream change (done 2026-12-29)
+
+Made in the AOT Design System artifact by Tim, then checked read-only by
+Claude Code (version `1798587744-310f`).
 
 In the AOT Design System artifact in Claude. The light theme must not change.
 
@@ -285,9 +285,10 @@ on the root element. In the dark theme:
 - **The sample website and caseflow screens in the artifact.** They have their
   own fixed colours.
 - **Dark versions of the brand illustrations.**
-- **Checkbox and Radio never look selected**, in either theme. Their resting
-  colours are set inline, which overrides their "checked" styles. This is an
-  existing bug that needs its own fix upstream.
+- **Checkbox and Radio never looked selected**, in either theme, because their
+  resting colours were set inline and overrode their "checked" styles. This was
+  an existing bug, fixed separately in the artifact on 2026-12-29. `DESIGN.md`
+  doesn't change for it.
 - **Colours that are already too faint in the light theme:** link text (3.86:1)
   and the Switch's green "on" track (2.59:1).
 - **Moving the node-wire playground to these colours.**
