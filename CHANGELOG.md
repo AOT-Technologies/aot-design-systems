@@ -3,6 +3,15 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-29 [aot] Dark theme
+
+- New dark theme for product UI: gunmetal cards on a darker page, with
+  `dark-*` colours, shadows and components.
+- New "Dark theme" section under Colors, covering how to switch it on, links,
+  buttons, borders, focus, scrims, sidebars and the logo.
+- The light theme doesn't change.
+- Request: `changes/2026-12-29-aot-dark-theme.md`.
+
 ## 2026-12-29 [aot] Outline button border, hover and dark version
 
 - Outline buttons use a 2px `primary-dark` border on light surfaces.

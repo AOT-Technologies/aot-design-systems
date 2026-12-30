@@ -25,6 +25,20 @@ colors:
   success-text: "#00714A"
   warning-text: "#805D00"
   error-text: "#AF1746"
+  dark-surface: "#1D2629"     # dark theme — see Colors
+  dark-surface-raised: "#2C373C"
+  dark-surface-sunken: "#151C1F"
+  dark-surface-muted: "#3A474D"
+  dark-text-primary: "#ECEDEF"
+  dark-text-secondary: "#B6BDC1"
+  dark-info-surface: "#2C434E"
+  dark-success-surface: "#2C4A46"
+  dark-warning-surface: "#49493A"
+  dark-error-surface: "#473340"
+  dark-info-text: "#6CCBEE"
+  dark-success-text: "#5CD0A0"
+  dark-warning-text: "#ECB22E"
+  dark-error-text: "#FF97B4"
 typography:
   h1:
     fontFamily: Aron
@@ -86,6 +100,10 @@ shadows:
   sm: "0 1px 3px rgba(44, 55, 60, 0.08), 0 1px 2px rgba(44, 55, 60, 0.06)"
   md: "0 4px 12px rgba(44, 55, 60, 0.08), 0 2px 4px rgba(44, 55, 60, 0.05)"
   lg: "0 12px 32px rgba(44, 55, 60, 0.12), 0 4px 8px rgba(44, 55, 60, 0.06)"
+  dark-xs: "0 1px 2px rgba(12, 13, 13, 0.24)"
+  dark-sm: "0 1px 3px rgba(12, 13, 13, 0.32), 0 1px 2px rgba(12, 13, 13, 0.24)"
+  dark-md: "0 4px 12px rgba(12, 13, 13, 0.32), 0 2px 4px rgba(12, 13, 13, 0.2)"
+  dark-lg: "0 12px 32px rgba(12, 13, 13, 0.48), 0 4px 8px rgba(12, 13, 13, 0.24)"
   focus: "0 0 0 2px #FFFFFF, 0 0 0 4px #2C373C"
   focus-inverse: "0 0 0 2px #2C373C, 0 0 0 4px #FFFFFF"
 components:
@@ -210,6 +228,48 @@ components:
     textColor: "{colors.text-primary}"
     rounded: "{rounded.md}"
     padding: "{spacing.md}"
+  dark-page:
+    backgroundColor: "{colors.dark-surface}"
+    textColor: "{colors.dark-text-primary}"
+  dark-card:
+    backgroundColor: "{colors.dark-surface-raised}"
+    textColor: "{colors.dark-text-primary}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  dark-panel:
+    backgroundColor: "{colors.dark-surface-sunken}"
+    textColor: "{colors.dark-text-primary}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.lg}"
+  dark-link:
+    backgroundColor: "{colors.dark-surface-raised}"
+    textColor: "{colors.primary}"
+  dark-button-secondary:
+    backgroundColor: "{colors.dark-text-primary}"
+    textColor: "{colors.secondary}"
+    typography: "{typography.cta}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.md}"
+  dark-badge-neutral:
+    backgroundColor: "{colors.dark-surface-muted}"
+    textColor: "{colors.dark-text-secondary}"
+    rounded: "{rounded.pill}"
+  dark-badge-info-soft:
+    backgroundColor: "{colors.dark-info-surface}"
+    textColor: "{colors.dark-info-text}"
+    rounded: "{rounded.pill}"
+  dark-badge-success-soft:
+    backgroundColor: "{colors.dark-success-surface}"
+    textColor: "{colors.dark-success-text}"
+    rounded: "{rounded.pill}"
+  dark-badge-warning-soft:
+    backgroundColor: "{colors.dark-warning-surface}"
+    textColor: "{colors.dark-warning-text}"
+    rounded: "{rounded.pill}"
+  dark-badge-error-soft:
+    backgroundColor: "{colors.dark-error-surface}"
+    textColor: "{colors.dark-error-text}"
+    rounded: "{rounded.pill}"
   tabs:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text-secondary}"
@@ -253,6 +313,20 @@ only — never for UI chrome**, so it is intentionally not exposed as UI tokens 
 
 Sky-blue is too light for text on light surfaces. For accent words in headings there, use the darker
 `{colors.primary-dark}`; on dark surfaces, use `{colors.primary}`.
+
+### Dark theme
+
+Light is the default. Offer a dark theme only in product UI, and switch it with `data-theme="dark"`
+on the root element. In the dark theme:
+
+- Swap each surface, text and status colour for its `dark-*` version. Cards use
+  `{colors.dark-surface-raised}` on a `{colors.dark-surface}` page.
+- Use `{colors.primary}` for links, accent words in headings and outline button borders.
+- Make secondary buttons light, as in `dark-button-secondary`. Primary and danger buttons don't change.
+- Use `#3A474D` for card borders, `#4C5A61` for dividers and `#8A9398` for form control borders.
+- Use the `dark-*` shadows and `{shadows.focus-inverse}`. Behind modals, use a
+  `rgba(12,13,13,.6)` scrim.
+- Keep sidebars gunmetal, and use the logo with white text.
 
 ## Typography
 
