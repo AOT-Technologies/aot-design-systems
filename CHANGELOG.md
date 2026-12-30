@@ -3,6 +3,12 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-30 [aot] H3 subheads in Title Case
+
+- **Changed:** `h3` subheads are Title Case, in product UI too. They were
+  Sentence case. Body and captions stay Sentence case.
+- Request: `changes/2026-11-17-aot-h3-title-case.md`.
+
 ## 2026-12-29 [aot] Dark theme
 
 - New dark theme for product UI: gunmetal cards on a darker page, with

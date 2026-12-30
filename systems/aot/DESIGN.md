@@ -334,8 +334,8 @@ Three families, each with a clear job. Fallback for Aron & Poppins is **"Helveti
 never a monospace fallback.
 
 - **Aron** (`h1`, `h2`) — display headings, branded print, emphasis. Title Case.
-- **Poppins** (`h3`, `body`, `caption`, `cta`) — UI and body, the digital-first default. Subheads,
-  body and captions are Sentence case; buttons (`cta`) render **UPPERCASE** via `text-transform`
+- **Poppins** (`h3`, `body`, `caption`, `cta`) — UI and body, the digital-first default. Subheads
+  (`h3`) are Title Case, in product UI too. Body and captions are Sentence case; buttons (`cta`) render **UPPERCASE** via `text-transform`
   (write source labels in sentence case, e.g. `New case`). `text-xs` is a supporting size for dense
   product UI only, never for body text. It's the smallest size: don't go below it.
 - **JetBrains Mono** — numbers, IDs, figures and code snippets only, used **sparingly** (IDs like
