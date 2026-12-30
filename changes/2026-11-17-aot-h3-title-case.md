@@ -3,8 +3,7 @@
 - **ID:** 2026-11-17-aot-h3-title-case
 - **System:** aot
 - **Requested by:** Tim
-- **Status:** pending (Part A, the change in the AOT Design System artifact, comes
-  first)
+- **Status:** applied (2026-12-30)
 - **Touches:** `systems/aot/DESIGN.md` (Typography prose only; no token values)
 
 ## Why
@@ -55,7 +54,10 @@ H1 case (Title Case in the guide's type table, uppercase on its website
 pages) is a separate open question from the audit and isn't part of
 this request.
 
-## Part A: upstream change (a person does this first)
+## Part A: upstream change (done 2026-12-30)
+
+Made in the AOT Design System artifact by Tim, then checked read-only by
+Claude Code (version `1798649471-40f2`).
 
 In the AOT Design System artifact in Claude:
 
