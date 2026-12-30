@@ -5,6 +5,7 @@ description: Brand and product design system for AOT Technologies.
 colors:
   primary: "#36C5F0"          # sky-blue — signature, the triangle
   primary-hover: "#33B9E2"    # sky-blue darkened 6% — primary button hover
+  primary-dark: "#1A6E8E"     # darker sky-blue for light surfaces — heading accents
   on-primary: "#2C373C"       # gunmetal text on sky/amber
   secondary: "#2C373C"        # gunmetal — dark surfaces & solid controls
   on-secondary: "#FFFFFF"
@@ -20,6 +21,10 @@ colors:
   success-surface: "#E4F5EE"
   warning-surface: "#FCF3DE"
   error-surface: "#FCE2EA"
+  info-text: "#1A6E8E"        # status text & icons on light surfaces
+  success-text: "#00714A"
+  warning-text: "#805D00"
+  error-text: "#AF1746"
 typography:
   h1:
     fontFamily: Aron
@@ -54,6 +59,8 @@ typography:
     fontWeight: 600
     lineHeight: 1
     letterSpacing: 0.06em
+  text-xs:
+    fontSize: 0.75rem         # 12px — supporting size, not a full role
 rounded:
   xs: 4px
   sm: 8px
@@ -69,13 +76,23 @@ spacing:
   xl: 32px
   2xl: 48px
   3xl: 64px
+  space-3: 12px             # in-between steps keep their upstream names
+  space-5: 20px
+  space-10: 40px
+  space-20: 80px
+  space-24: 96px
 shadows:
   xs: "0 1px 2px rgba(44, 55, 60, 0.06)"
   sm: "0 1px 3px rgba(44, 55, 60, 0.08), 0 1px 2px rgba(44, 55, 60, 0.06)"
   md: "0 4px 12px rgba(44, 55, 60, 0.08), 0 2px 4px rgba(44, 55, 60, 0.05)"
   lg: "0 12px 32px rgba(44, 55, 60, 0.12), 0 4px 8px rgba(44, 55, 60, 0.06)"
-  focus: "0 0 0 3px rgba(54, 197, 240, 0.35)"
+  focus: "0 0 0 2px #FFFFFF, 0 0 0 4px #2C373C"
+  focus-inverse: "0 0 0 2px #2C373C, 0 0 0 4px #FFFFFF"
 components:
+  heading-accent:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.primary-dark}"
+    typography: "{typography.h1}"
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
@@ -97,6 +114,18 @@ components:
     typography: "{typography.cta}"
     rounded: "{rounded.pill}"
     padding: "{spacing.md}"
+  button-outline-hover:
+    backgroundColor: "{colors.primary-dark}"
+    textColor: "{colors.on-secondary}"
+  button-outline-inverse:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.on-secondary}"
+    typography: "{typography.cta}"
+    rounded: "{rounded.pill}"
+    padding: "{spacing.md}"
+  button-outline-inverse-hover:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
   button-ghost:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.text-primary}"
@@ -145,6 +174,22 @@ components:
     textColor: "{colors.on-primary}"
     typography: "{typography.caption}"
     rounded: "{rounded.pill}"
+  badge-info-soft:
+    backgroundColor: "{colors.info-surface}"
+    textColor: "{colors.info-text}"
+    rounded: "{rounded.pill}"
+  badge-success-soft:
+    backgroundColor: "{colors.success-surface}"
+    textColor: "{colors.success-text}"
+    rounded: "{rounded.pill}"
+  badge-warning-soft:
+    backgroundColor: "{colors.warning-surface}"
+    textColor: "{colors.warning-text}"
+    rounded: "{rounded.pill}"
+  badge-error-soft:
+    backgroundColor: "{colors.error-surface}"
+    textColor: "{colors.error-text}"
+    rounded: "{rounded.pill}"
   alert-info:
     backgroundColor: "{colors.info-surface}"
     textColor: "{colors.text-primary}"
@@ -183,10 +228,11 @@ cool low-spread shadows, and lots of white space.
 jargon-heavy or salesy. Address the user as **you**; the product/company is **we**. No exclamation
 marks in product UI, and **no emoji** — iconography is line-icon SVG only.
 
-**Product naming — always lowercase.** AOT's products are stylized in lower case in *all* copy,
-headings, labels and UI, even at the start of a sentence: **caseflow**, **formsflow**,
-**formsflow.ai**, **node-wire**, **m8flow**, **delphi**. Only the company name **AOT Technologies**
-keeps its capitals.
+**Product naming — lowercase, with one exception.** AOT's products are stylized in lower case in
+*all* copy, headings, labels and UI, even at the start of a sentence: **caseflow**, **formsflow**,
+**formsflow.ai**, **node-wire**, **m8flow**, **delphi**. The one exception is the **SLED360**
+product suite, which always keeps its capitals. The company name **AOT Technologies** keeps its
+capitals too.
 
 ## Colors
 
@@ -197,11 +243,16 @@ surfaces.
 
 Semantic status colours reuse the brand hues — success = sea-green, warning = yellow-red, error =
 raspberry, info = blue-ncs — each paired with a soft surface tint (`*-surface`) for alert backgrounds.
+Use the brand hues for fills and dots only. For status text and icons on light surfaces, use the
+darker `*-text` colours. Never show a status by colour alone: pair it with an icon or a label.
 
 **Rule from the brand book:** only **gunmetal-black (`on-primary`) or white** text may sit on the
 core colours. The complementary palette (blue-ncs `#2F8AB7`, mid-blue `#78D7DD`, red `#921D21`,
 pink `#F6BBC1`, orange `#FFA100`, yellow-crayola `#FFD57E`) is reserved **for brand illustrations
 only — never for UI chrome**, so it is intentionally not exposed as UI tokens above.
+
+Sky-blue is too light for text on light surfaces. For accent words in headings there, use the darker
+`{colors.primary-dark}`; on dark surfaces, use `{colors.primary}`.
 
 ## Typography
 
@@ -211,13 +262,17 @@ never a monospace fallback.
 - **Aron** (`h1`, `h2`) — display headings, branded print, emphasis. Title Case.
 - **Poppins** (`h3`, `body`, `caption`, `cta`) — UI and body, the digital-first default. Subheads,
   body and captions are Sentence case; buttons (`cta`) render **UPPERCASE** via `text-transform`
-  (write source labels in sentence case, e.g. `New case`).
-- **JetBrains Mono** — numeric and code accents only, used **sparingly** (IDs like `AOT-2048`, SLAs
-  like `99.98%`, deltas like `+12%`), with tabular figures.
+  (write source labels in sentence case, e.g. `New case`). `text-xs` is a supporting size for dense
+  product UI only, never for body text. It's the smallest size: don't go below it.
+- **JetBrains Mono** — numbers, IDs, figures and code snippets only, used **sparingly** (IDs like
+  `AOT-2048`, SLAs like `99.98%`, deltas like `+12%`), with tabular figures. Never set words in
+  mono, including eyebrows, labels, tags, captions, navigation and button text: use Poppins
+  SemiBold for those, keeping any uppercase and letter-spacing.
 
 ## Layout
 
-Spacing follows an **8-point grid** (`spacing.xs` 4px → `spacing.3xl` 64px). Layouts breathe: default
+Spacing follows an **8-point grid** (`spacing.xs` → `spacing.3xl`). Use the `spacing.space-*` steps
+when a layout needs a size between or beyond those. Layouts breathe: default
 card padding is `lg` (24px) and screen padding is `xl` (32px). App canvases and table headers sit on
 `surface-sunken`; everything else is clean white `surface`. No gradients, photographic hero washes or
 textures — the flat vector brand illustrations supply colour and personality. Layout containers:
@@ -226,13 +281,15 @@ textures — the flat vector brand illustrations supply colour and personality. 
 ## Elevation & Depth
 
 Shadows are **cool, gunmetal-tinted and low-spread**. Resting cards use `{shadows.xs}`/`{shadows.sm}`; overlays and hovers lift to
-`{shadows.md}`/`{shadows.lg}`. Focus is a **3px sky-blue ring**
-(`{shadows.focus}`). Use these values exactly. No warm or heavy drop shadows, no glassmorphism. A
+`{shadows.md}`/`{shadows.lg}`. Focus is a **2px gunmetal ring with a
+2px white gap** (`{shadows.focus}`) on every focusable control; on dark surfaces, use
+`{shadows.focus-inverse}`. Use these values exactly. No warm or heavy drop shadows, no glassmorphism. A
 `rgba(44,55,60,.35–.4)` gunmetal scrim sits behind modals and slide-overs; interactive cards lift 2px.
 
 **Motion** is quick and understated: 120ms / 200ms / 320ms durations with `ease-standard`
 (`cubic-bezier(.4,0,.2,1)`) and `ease-out` (`cubic-bezier(.16,1,.3,1)`). Buttons scale to `0.97` on
-press. On hover, primary buttons use `{colors.primary-hover}`; other variants
+press. On hover, primary buttons use `{colors.primary-hover}`; outline buttons fill with their border
+colour and the label inverts; other variants
 darken ~6%; icon-buttons scale to `0.92`; modals fade + scale from `0.96`. No
 bounces, no infinite loops.
 
@@ -241,15 +298,24 @@ bounces, no infinite loops.
 Rounding is soft, echoing the geometry of the icon: `xs` 4px, `sm` 8px, `md` 10px (chips/swatches),
 `lg` 16px (cards/fields), `xl` 24px, and full `pill` (999px) on buttons and badges. Avatars and
 status dots are circular (50%). Borders are 1px hairlines (`#D7DBDE`) for cards and dividers, 2px for
-button outlines and control rings; the optional accent card adds a 3px sky-blue top border.
+button outlines and control rings. Outline buttons use a `{colors.primary-dark}` border on light surfaces
+and `{colors.primary}` on dark. Form controls use a darker `#7E878C` border so they stay visible; the optional accent card adds a 3px sky-blue top border.
 
 **Iconography:** thin **line icons**, ~2px stroke, rounded caps/joins, on a 24×24 grid (Lucide-style),
 inlined as SVG with `stroke="currentColor"` so they inherit text colour. Never emoji.
 
+**Brand shapes:** the triangle, circle and plus have softened corners: the triangle's points and
+the plus's arm ends are rounded. Always use the official artwork (the AOT Design System's
+`assets/brand/shape-triangle.svg`, `shape-circle.svg`, `shape-plus.svg` and `aot-logo-icon.svg`),
+placed as images or with their path data copied exactly into an inline SVG and resized with a
+`scale` transform. Never redraw them with a polygon, crossed rectangles, a CSS `clip-path` or a
+border trick: those come out sharp-cornered and off-brand.
+
 ## Components
 
-- **Button** — `variant`: `primary` (sky-blue) · `secondary` (gunmetal) · `outline` · `ghost` ·
-  `danger` (raspberry); `size`: `sm | md | lg`; `block`, `startIcon`, `endIcon`. Labels UPPERCASE.
+- **Button** — `variant`: `primary` (sky-blue) · `secondary` (gunmetal) · `outline` ·
+  `outline-inverse` (for dark surfaces) · `ghost` · `danger` (raspberry); `size`: `sm | md | lg`;
+  `block`, `startIcon`, `endIcon`. Labels UPPERCASE. Outline buttons have no fill at rest.
 - **IconButton** — icon-only action control.
 - **Forms** — **Input** (`label`, `hint`, `error` → raspberry border, `size`, `startIcon`,
   `endIcon`), plus **Textarea**, **Select**, **Checkbox**, **Radio**, **Switch**.
@@ -267,10 +333,14 @@ inlined as SVG with `stroke="currentColor"` so they inherit text colour. Never e
 - **Do** build with tokens (`var(--aot-sky-blue)`, `{colors.primary}`, `{rounded.pill}`) rather than
   hard-coded values, and compose the provided components.
 - **Do** put only gunmetal-black or white text on the core colours.
-- **Do** use the real logo and illustration assets instead of redrawing them.
+- **Do** use the real logo, brand shape and illustration assets instead of redrawing them.
 - **Don't** use the complementary palette for UI chrome — it is for brand illustrations only.
+- **Don't** set sky-blue text on light surfaces. Use `{colors.primary-dark}` for heading accents.
 - **Don't** use emoji, exclamation marks in product UI, gradients, photographic washes, or
   glassmorphism.
-- **Don't** capitalise product names — caseflow, formsflow and m8flow are always lowercase.
+- **Don't** capitalise product names — caseflow, formsflow, m8flow, node-wire and delphi are always
+  lowercase. Only the SLED360 product suite keeps its capitals.
+- **Don't** set words in JetBrains Mono (eyebrows, labels, tags, captions, navigation or button
+  text), or redraw the brand shapes.
 
 <!-- Source: AOT Technologies Design System, a Design System artifact in Claude (https://claude.ai/artifact/YCmVtamuUv1XR4spQE447N); moved from Claude Design project 875c59c0-39ca-4f76-b742-061041f7f2ac on 2026-11-10. -->

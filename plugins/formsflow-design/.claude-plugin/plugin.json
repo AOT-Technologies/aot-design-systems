@@ -1,6 +1,7 @@
 {
   "name": "formsflow-design",
-  "description": "formsflow.ai design system: product UI, marketing site and email.",
+  "displayName": "formsflow.ai design",
+  "description": "formsflow.ai design system: product UI, marketing site and email. Install this or AOT design, not both.",
   "author": {
     "name": "AOT Technologies"
   }
