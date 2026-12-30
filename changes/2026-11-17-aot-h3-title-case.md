@@ -3,7 +3,8 @@
 - **ID:** 2026-11-17-aot-h3-title-case
 - **System:** aot
 - **Requested by:** Tim
-- **Status:** draft
+- **Status:** pending (Part A, the change in the AOT Design System artifact, comes
+  first)
 - **Touches:** `systems/aot/DESIGN.md` (Typography prose only; no token values)
 
 ## Why
@@ -25,22 +26,19 @@ Every example of H3 in the guide is Title Case. The guide doesn't say which
 small words stay lower case, and its own type samples aren't consistent
 ("Areas of Expertise", "Meets The Needs of Your Business").
 
-**Upstream disagrees with itself.** In the AOT Design System artifact in
-Claude (read 2026-11-17):
+**Upstream disagrees with itself.** In the AOT Design System artifact in Claude
+(read 2026-12-30, version `1798587888-5eb7`):
 
-- `project/tokens/typography.css` labels H3 "Subsection · Poppins Medium 28
-  · Title Case". This matches the guide.
+- `project/tokens.json` describes the `h3` style as "Subsection. Poppins Medium
+  28, Title Case", with a Title Case sample. This matches the guide.
 - `project/README.md`, Content fundamentals → Casing, says "Subheads, body,
-  captions — **Sentence case**." `DESIGN.md` copies this.
-- `project/guidelines/type-ui.html` shows the H3 sample as "Subsection
-  heading", in sentence case.
+  captions: **Sentence case**." `DESIGN.md` says the same.
 
-**Where this came from.** The November 2026 website audit (finding F-07 in
-the [website audit tracker](https://claude.ai/artifact/VFDRASQMGpD2AgJ9cAnfSZ))
-found heading case mixed across aot-technologies.com, for example "Build
-Intelligent Operations" next to "Turn form submissions into intelligent
-workflows". The audit logged the conflict between `DESIGN.md` and the guide
-as an open question, and this request settles it for H3.
+**Where this came from.** The November 2026 website audit (finding F-07) found
+heading case mixed across aot-technologies.com, for example "Build Intelligent
+Operations" next to "Turn form submissions into intelligent workflows". The audit
+logged the conflict between `DESIGN.md` and the guide as an open question, and
+this request settles it for H3.
 
 `DESIGN.md` is also used for product UI (for example, the caseflow console
 kit), so the rule reaches beyond the website (see Decision 2).
@@ -48,28 +46,24 @@ kit), so the rule reaches beyond the website (see Decision 2).
 ## Decisions
 
 1. **H3 follows the style guide: Title Case.** Made by Tim on 2026-11-17.
-2. **Open: scope.** Whether Title Case applies to every `h3`, including
-   product UI subheads, or only to marketing and website pages. The guide's
-   type table covers "Digital & Web Interface" generally. Part B is written
-   for every `h3`. If the answer is website only, B1 needs a narrower
-   replace.
+2. **Title Case applies to every `h3`, including product UI.** Made by Tim on
+   2026-12-30. The guide's type table covers "Digital & Web Interface" generally.
+   Limiting it to website and marketing pages was considered, but it would need a
+   second rule that the guide doesn't have.
 
 H1 case (Title Case in the guide's type table, uppercase on its website
-pages) is a separate open question in the audit tracker and isn't part of
+pages) is a separate open question from the audit and isn't part of
 this request.
 
 ## Part A: upstream change (a person does this first)
 
 In the AOT Design System artifact in Claude:
 
-- `project/README.md`, Content fundamentals → Casing. Change the subheads
-  line so that subheads are Title Case, and body and captions stay Sentence
-  case. Expected text:
-  `- Headings (H1/H2) and subheads (H3) — **Title Case**.` and
-  `- Body, captions — **Sentence case**.`
-- `project/guidelines/type-ui.html`: change the H3 sample text from
-  "Subsection heading" to "Subsection Heading".
-- `project/tokens/typography.css`: no change. It already says Title Case.
+- `project/README.md`, Content fundamentals → Casing. Replace the first two
+  casing lines with:
+  `- Headings (H1/H2: display, Aron) and subheads (H3: Poppins): **Title Case**.`
+  and `- Body, captions: **Sentence case**.`
+- `project/tokens.json`: no change. It already says Title Case for `h3`.
 
 No token values change.
 
@@ -77,23 +71,21 @@ No token values change.
 fails:
 
 - Upstream `README.md` no longer lists subheads as Sentence case.
-- Upstream `typography.css` still labels H3 Title Case.
+- Upstream `tokens.json` still describes `h3` as Title Case.
 
 ## Part B: source edits (`systems/aot/DESIGN.md`)
 
-The find string matches exactly once (checked 2026-11-17).
+The find string must match exactly once.
 
 **B1. Typography prose.** Find:
 ```
-- **Poppins** (`h3`, `body`, `caption`, `cta`) — UI and body, the digital-first default. Subheads,
-  body and captions are Sentence case; buttons (`cta`) render **UPPERCASE** via `text-transform`
-  (write source labels in sentence case, e.g. `New case`).
+the digital-first default. Subheads,
+  body and captions are Sentence case; buttons
 ```
 Replace:
 ```
-- **Poppins** (`h3`, `body`, `caption`, `cta`) — UI and body, the digital-first default. Subheads
-  (`h3`) are Title Case; body and captions are Sentence case; buttons (`cta`) render **UPPERCASE**
-  via `text-transform` (write source labels in sentence case, e.g. `New case`).
+the digital-first default. Subheads
+  (`h3`) are Title Case, in product UI too. Body and captions are Sentence case; buttons
 ```
 
 ## Part C: build and verify
@@ -118,6 +110,8 @@ Replace:
 - A rule for which small words stay lower case in Title Case. Neither the
   guide nor `DESIGN.md` defines one.
 - Full stops at the end of headings. The guide has no rule.
+- The sample caseflow screens in the artifact, which still use sentence case for
+  subheads ("Recent cases").
 - Fixing the website's headings (F-07). That follows once the case rules are
   settled.
 - formsflow.ai: a separate system that uses sentence case throughout. Not
