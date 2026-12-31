@@ -4,8 +4,7 @@
 - **System:** aot
 - **Requested by:** Tim
 - **Status:** draft
-- **Touches:** `systems/aot/DESIGN.md` (Colors prose; Do's and Don'ts; option C
-  also adds a colour and a component)
+- **Touches:** `systems/aot/DESIGN.md` (Colors prose; Do's and Don'ts)
 
 ## Why
 
@@ -46,28 +45,24 @@ backgrounds aren't affected.
 - `warning-text` `#805D00` is already a dark amber: its hue (44°) is almost the
   same as amber's (42°).
 
-**Format constraints.** `make verify` fails on any linter warning. A colour
-that no component references gets an `orphaned-tokens` warning, and component
-contrast is checked at 4.5:1 whatever the type size. So a new colour token needs
-a component that uses it, and at least 4.5:1 on that component's background.
-
 ## Decisions
 
-1. **Open: what should replace amber for accent words on light backgrounds?**
+1. **Use the existing dark blue, `primary-dark` `#1A6E8E`, for accent words on
+   light backgrounds, in place of amber** (Tim, 2026-12-30). It needs no new
+   colour. "Enterprise applications" becomes all blue. Raspberry accents don't
+   change.
 
-   | Option | Value | White | `#F9F9F9` | `#ECEDEF` | Trade-off |
-   | --- | --- | --- | --- | --- | --- |
-   | Today | `#ECB22E` | 1.91:1 | 1.82:1 | 1.63:1 | Fails everywhere |
-   | **A. Dark blue** | `primary-dark` `#1A6E8E` | 5.73:1 | 5.44:1 | 4.89:1 | No new colour. Headings lose the amber accent, and "Enterprise applications" becomes all blue. |
-   | **B. Gunmetal** | `text-primary` `#2C373C` | 12.22:1 | 11.60:1 | 10.43:1 | No new colour. The word is no longer an accent. |
-   | **C. Dark amber** | `#805D00`, as its own token | 6.03:1 | 5.73:1 | 5.15:1 | Keeps a second accent, but it reads as brown and matches warning text. |
-   | **D. A new amber** | To be specified | | | | Needs a value from the brand owner, and at least 4.5:1 to be a token. |
+   | Option | Value | White | `#F9F9F9` | `#ECEDEF` |
+   | --- | --- | --- | --- | --- |
+   | Today | `#ECB22E` | 1.91:1 | 1.82:1 | 1.63:1 |
+   | **Chosen: dark blue** | `#1A6E8E` | 5.73:1 | 5.44:1 | 4.89:1 |
+   | Gunmetal | `#2C373C` | 12.22:1 | 11.60:1 | 10.43:1 |
+   | Dark amber | `#805D00` | 6.03:1 | 5.73:1 | 5.15:1 |
 
 2. **Open: can accent words in headings be amber on dark surfaces?** Amber
-   passes on gunmetal, but `DESIGN.md` only names sky-blue there.
-3. **Open, option C only: the token names.** This draft uses `amber-dark` here
-   and `color-amber-dark` upstream, to match `primary-dark` and
-   `color-brand-dark`.
+   passes on gunmetal (6.38:1), but `DESIGN.md` only names sky-blue there. The
+   edits below leave that as it is. If the answer is yes, B1 and Part A need an
+   extra line.
 
 ## Part A: upstream change (a person does this first)
 
@@ -77,102 +72,47 @@ foundations → Colour, replace this text:
 > Sky-blue is too light for text on light surfaces. For accent words in
 > headings there, use the darker `--color-brand-dark`.
 
-| Option | New text |
-| --- | --- |
-| A | Sky-blue and amber are too light for text on light surfaces. For accent words in headings there, use the darker `--color-brand-dark`. |
-| B | Sky-blue and amber are too light for text on light surfaces. For accent words in headings there, use the darker `--color-brand-dark` in place of sky-blue. Don't use an amber accent. |
-| C | Sky-blue and amber are too light for text on light surfaces. For accent words in headings there, use the darker `--color-brand-dark` or `--color-amber-dark`. |
+With:
 
-**Option C only.** Also add a colour to `project/tokens.json`:
+> Sky-blue and amber are too light for text on light surfaces. For accent words
+> in headings there, use the darker `--color-brand-dark`.
 
-| Item | Value |
-| --- | --- |
-| Name | `color-amber-dark` |
-| Light | `#805D00` |
-| Dark | `{aot-yellow-red}` if decision 2 is yes. If it's no, settle this value first. |
-| Usage note | "Darker amber for light surfaces: accent words in headings." |
-
-**Option D.** Replace this part once the value is specified.
+No token values change.
 
 **Claude Code checks before going further.** Stop and report if the upstream
-text or value doesn't match the chosen option.
+text doesn't match.
 
 ## Part B: source edits (`systems/aot/DESIGN.md`)
 
-Apply only the chosen option's edits, and delete the others from this request
-once decision 1 is made. Each find string matches exactly once (checked
-2026-12-30).
+Each find string matches exactly once (checked 2026-12-30).
 
-**B1. Colors prose (all options).** Find:
+**B1. Colors prose.** Find:
 ```
 Sky-blue is too light for text on light surfaces. For accent words in headings there, use the darker
 `{colors.primary-dark}`; on dark surfaces, use `{colors.primary}`.
 ```
-Replace, option A:
+Replace:
 ```
 Sky-blue and amber are too light for text on light surfaces. For accent words in headings there, use
 the darker `{colors.primary-dark}`; on dark surfaces, use `{colors.primary}`.
 ```
-Replace, option B:
-```
-Sky-blue and amber are too light for text on light surfaces. For accent words in headings there, use
-the darker `{colors.primary-dark}` in place of sky-blue, and don't use an amber accent. On dark
-surfaces, use `{colors.primary}`.
-```
-Replace, option C:
-```
-Sky-blue and amber are too light for text on light surfaces. For accent words in headings there, use
-the darker `{colors.primary-dark}` or `{colors.amber-dark}`; on dark surfaces, use `{colors.primary}`.
-```
-If decision 2 is yes, end the chosen text with "use `{colors.primary}` or
-`{colors.amber}`."
 
-**B2. Do's and Don'ts (all options).** Find:
+**B2. Do's and Don'ts.** Find:
 ```
 - **Don't** set sky-blue text on light surfaces. Use `{colors.primary-dark}` for heading accents.
 ```
-Replace, options A and B:
+Replace:
 ```
 - **Don't** set sky-blue or amber text on light surfaces. Use `{colors.primary-dark}` for heading
   accents.
-```
-Replace, option C:
-```
-- **Don't** set sky-blue or amber text on light surfaces. Use `{colors.primary-dark}` or
-  `{colors.amber-dark}` for heading accents.
-```
-
-**B3. Colour token (option C only).** Find:
-```
-  amber: "#ECB22E"            # yellow-red — the plus
-```
-Replace:
-```
-  amber: "#ECB22E"            # yellow-red — the plus
-  amber-dark: "#805D00"       # darker amber for light surfaces — heading accents
-```
-
-**B4. Heading accent component (option C only).** Find:
-```
-    textColor: "{colors.primary-dark}"
-    typography: "{typography.h1}"
-```
-Replace:
-```
-    textColor: "{colors.primary-dark}"
-    typography: "{typography.h1}"
-  heading-accent-amber:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.amber-dark}"
-    typography: "{typography.h1}"
 ```
 
 ## Part C: build and verify
 
 1. `make build SYSTEM=aot` (refreshes only the plugin copy).
 2. `make verify`: every check passes for every system.
-3. `git diff systems/aot/DESIGN.md`. Expect exactly: B1 and B2, plus B3 and B4
-   for option C. Report anything else. The plugin copy under
+3. `git diff systems/aot/DESIGN.md`. Expect exactly: B1 and B2.
+   Report anything else. The plugin copy under
    `plugins/aot-design/` should show the same diff.
 
 ## Part D: record
@@ -183,8 +123,8 @@ Replace:
 
 ## Out of scope
 
-- Any change to the website. The web developer recolours the four words once
-  this is decided.
+- Any change to the website. The web developer recolours the four words
+  separately.
 - Sky-blue accent words, settled in `2026-11-18-aot-headline-accent-blue`.
 - Raspberry accent words. Raspberry passes at heading sizes on white (4.66:1).
 - Amber fills, status dots and the plus shape, and the amber "+" symbols on the
