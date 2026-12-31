@@ -3,6 +3,19 @@
 Changes to the published `DESIGN.md` files. Newest first, each entry tagged
 with its system.
 
+## 2026-12-31 [formsflow] Status colours
+
+- New status roles for pills, alerts and validation: `critical-*` (pink),
+  `warning-*` (yellow), `success-*` (green) and `error-*`, which shares
+  critical's pink. Each has five slots: `surface`, `outline`, `selected`,
+  `fill` and `shade` (text).
+- `primary` gains `surface`, `outline`, `selected` and `fill` slots, also used
+  for info messages. `primary` and `primary-hover` don't change.
+- New `950` step, the darkest, on all nine hue ramps.
+- New rules: never show a status by colour alone, and use `warning-fill` on
+  white cards only, or with an icon and label.
+- Request: `changes/2026-12-15-formsflow-status-colours.md`.
+
 ## 2026-12-30 [aot] H3 subheads in Title Case
 
 - **Changed:** `h3` subheads are Title Case, in product UI too. They were
