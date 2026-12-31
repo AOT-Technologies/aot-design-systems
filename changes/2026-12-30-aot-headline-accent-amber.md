@@ -3,7 +3,7 @@
 - **ID:** 2026-12-30-aot-headline-accent-amber
 - **System:** aot
 - **Requested by:** Tim
-- **Status:** draft
+- **Status:** pending
 - **Touches:** `systems/aot/DESIGN.md` (Colors prose; Do's and Don'ts)
 
 ## Why
@@ -59,10 +59,9 @@ backgrounds aren't affected.
    | Gunmetal | `#2C373C` | 12.22:1 | 11.60:1 | 10.43:1 |
    | Dark amber | `#805D00` | 6.03:1 | 5.73:1 | 5.15:1 |
 
-2. **Open: can accent words in headings be amber on dark surfaces?** Amber
-   passes on gunmetal (6.38:1), but `DESIGN.md` only names sky-blue there. The
-   edits below leave that as it is. If the answer is yes, B1 and Part A need an
-   extra line.
+2. **Accent words in headings can be amber on dark surfaces**, as well as
+   sky-blue (Tim, 2026-12-30). Amber passes on gunmetal (6.38:1). This
+   request leaves the product UI dark theme's existing rule (sky-blue) as it is.
 
 ## Part A: upstream change (a person does this first)
 
@@ -75,7 +74,8 @@ foundations → Colour, replace this text:
 With:
 
 > Sky-blue and amber are too light for text on light surfaces. For accent words
-> in headings there, use the darker `--color-brand-dark`.
+> in headings there, use the darker `--color-brand-dark`. On dark surfaces, use
+> `--color-brand` or `--aot-yellow-red`.
 
 No token values change.
 
@@ -94,7 +94,7 @@ Sky-blue is too light for text on light surfaces. For accent words in headings t
 Replace:
 ```
 Sky-blue and amber are too light for text on light surfaces. For accent words in headings there, use
-the darker `{colors.primary-dark}`; on dark surfaces, use `{colors.primary}`.
+the darker `{colors.primary-dark}`; on dark surfaces, use `{colors.primary}` or `{colors.amber}`.
 ```
 
 **B2. Do's and Don'ts.** Find:
@@ -123,6 +123,7 @@ Replace:
 
 ## Out of scope
 
+- The dark theme rules for product UI. Accent words there stay sky-blue.
 - Any change to the website. The web developer recolours the four words
   separately.
 - Sky-blue accent words, settled in `2026-11-18-aot-headline-accent-blue`.
