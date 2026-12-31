@@ -3,7 +3,7 @@
 - **ID:** 2026-12-15-formsflow-status-colours
 - **System:** formsflow
 - **Requested by:** Tim
-- **Status:** pending (Part A, the Figma changes and a fresh export, comes first)
+- **Status:** applied (2026-12-31)
 - **Touches:** `systems/formsflow/src/semantic.json`, `systems/formsflow/src/DESIGN.prose.md`, `systems/formsflow/tokens/variables.json` (new export, Part A)
 
 ## Why
@@ -192,6 +192,17 @@ saying where it's used and what each slot is for, plus the two rules from
 Notes (never colour alone; warning fill on white only), and this one: use
 `error` for a failure or validation message and `critical` for a status's
 severity; they share one colour.
+
+Also update the four existing passages that the new roles and steps make out of
+date (added by Tim, 2026-12-31):
+
+- **Overview:** the front matter also carries the status roles.
+- **Colors, ramp description:** the nine hue families have 8 steps, not 7;
+  `shade` is dark and `950` is the darkest, for text.
+- **Colors, "Semantic roles are set":** the status roles live in the front
+  matter too.
+- **Do's and Don'ts, Visual:** add a "Do" to use the status roles for status,
+  alerts and validation.
 
 ## Part C: build and verify
 

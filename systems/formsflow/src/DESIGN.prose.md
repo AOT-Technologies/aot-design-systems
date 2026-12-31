@@ -6,8 +6,8 @@ Token values in the front matter are authoritative and generated from source; th
 guidance below tells an agent how to apply them.
 
 The front matter carries only the **semantic defaults** — the tokens meant to be
-referenced directly (`primary` / `primary-hover` / `on-primary`, and one default
-type token per size). The underlying **primitive colour ramps** and the explicit
+referenced directly (`primary` / `primary-hover` / `on-primary`, the status roles,
+and one default type token per size). The underlying **primitive colour ramps** and the explicit
 **type-weight variants** are documented in prose (under Colors and Typography
 below); they are the source palette semantics are drawn from, not everyday tokens.
 
@@ -77,32 +77,53 @@ the token-gap rule in Do's and Don'ts.
 The palette is a **primitive ramp** across ten families. `gray` has 13 steps
 (`gray-50` → `gray-950`, plus `gray-white`): surfaces, borders, dividers, text. The
 nine chromatic families (`yellow`, `red`, `blue`, `indigo`, `green`, `orange`,
-`cyan`, `purple`, `pink`) each have 7 steps — `50`/`100` (tints/surfaces),
-`300`/`500` (mid), `700`/`900` (saturated, most brand-forward), `shade` (darkest,
-for pressed/hover-dark states).
+`cyan`, `purple`, `pink`) each have 8 steps — `50`/`100` (tints/surfaces),
+`300`/`500` (mid), `700`/`900` (saturated, most brand-forward), `shade` (dark,
+for pressed/hover-dark states), `950` (darkest, for text).
 
 **Primitive ramp values.** These are the source primitives — reference the semantic
 roles below (or the `gray` ramp for neutrals) in UI, not raw hexes:
 
 ```
 gray     50 #FCFCFC · 100 #F6F6F6 · 150 #F0F0F0 · 200 #E5E5E5 · 300 #D1D2D3 · 400 #B7B7B8 · 500 #979899 · 600 #7C7D7F · 700 #636365 · 800 #4A4A4A · 900 #2E2E30 · 950 #1C1C1E · white #FFFFFF
-yellow   50 #FEFCF7 · 100 #FDF7EA · 300 #FAECCB · 500 #F6D896 · 700 #F1C562 · 900 #ECB22E · shade #B88B24
-red      50 #FCF4F4 · 100 #F9EAEA · 300 #F1C9C9 · 500 #E29494 · 700 #D45E5E · 900 #C62828 · shade #9A1F1F
-blue     50 #F7FAFC · 100 #EAF3F8 · 300 #CBE2ED · 500 #97C4DB · 700 #63A7C9 · 900 #2F8AB7 · shade #256C8F
-indigo   50 #F4F5FF · 100 #E8EBFF · 300 #C6CCFE · 500 #8D9AFD · 700 #5467FC · 900 #1B34FB · shade #1529C4
-green    50 #F7FCFA · 100 #EAF8F2 · 300 #CBEDDE · 500 #96DABE · 700 #62C89E · 900 #2EB67D · shade #248E62
-orange   50 #FFFBF5 · 100 #FFF6E6 · 300 #FFE8BF · 500 #FFD080 · 700 #FFB840 · 900 #FFA100 · shade #C77E00
-cyan     50 #F5FBFD · 100 #E7F6FB · 300 #C2E8F4 · 500 #85D2EA · 700 #48BCDF · 900 #0BA5D4 · shade #0981A5
-purple   50 #FBF7FF · 100 #F6EAFE · 300 #E8CCFC · 500 #D198FA · 700 #BA64F8 · 900 #A331F5 · shade #7F26BF
-pink     50 #FEF6F8 · 100 #FCE8EE · 300 #F7C7D6 · 500 #F08EAC · 700 #E85683 · 900 #E01E5A · shade #AF1746
+yellow   50 #FEFCF7 · 100 #FDF7EA · 300 #FAECCB · 500 #F6D896 · 700 #F1C562 · 900 #ECB22E · shade #B88B24 · 950 #805D00
+red      50 #FCF4F4 · 100 #F9EAEA · 300 #F1C9C9 · 500 #E29494 · 700 #D45E5E · 900 #C62828 · shade #9A1F1F · 950 #7C000B
+blue     50 #F7FAFC · 100 #EAF3F8 · 300 #CBE2ED · 500 #97C4DB · 700 #63A7C9 · 900 #2F8AB7 · shade #256C8F · 950 #015577
+indigo   50 #F4F5FF · 100 #E8EBFF · 300 #C6CCFE · 500 #8D9AFD · 700 #5467FC · 900 #1B34FB · shade #1529C4 · 950 #0D00A3
+green    50 #F7FCFA · 100 #EAF8F2 · 300 #CBEDDE · 500 #96DABE · 700 #62C89E · 900 #2EB67D · shade #248E62 · 950 #00714A
+orange   50 #FFFBF5 · 100 #FFF6E6 · 300 #FFE8BF · 500 #FFD080 · 700 #FFB840 · 900 #FFA100 · shade #C77E00 · 950 #8C5701
+cyan     50 #F5FBFD · 100 #E7F6FB · 300 #C2E8F4 · 500 #85D2EA · 700 #48BCDF · 900 #0BA5D4 · shade #0981A5 · 950 #026886
+purple   50 #FBF7FF · 100 #F6EAFE · 300 #E8CCFC · 500 #D198FA · 700 #BA64F8 · 900 #A331F5 · shade #7F26BF · 950 #6601A0
+pink     50 #FEF6F8 · 100 #FCE8EE · 300 #F7C7D6 · 500 #F08EAC · 700 #E85683 · 900 #E01E5A · shade #AF1746 · 950 #8D0134
 ```
 
+950 is the darkest step; on hue ramps it sits after `shade`.
+
 **Semantic roles are set.** Use these — never a raw hex — for interactive and
-brand surfaces (only these live in the front matter):
+brand surfaces (only these and the status roles below live in the front matter):
 
 - **`primary`** = `indigo-900` (`#1B34FB`) — brand/action colour.
 - **`primary-hover`** = `indigo-shade` (`#1529C4`) — hover/pressed on primary.
 - **`on-primary`** = `gray-white` (`#FFFFFF`) — text/icons on a primary fill.
+
+**Status roles.** Each group has the same five slots: `-surface` (the tint behind
+a pill or alert), `-outline` (borders), `-selected` (selected states), `-fill`
+(dots, bars and icons) and `-shade` (text).
+
+- **`critical-*`** (pink) — a status's severity, such as an overdue or blocked item.
+- **`warning-*`** (yellow) — something needs attention but hasn't failed.
+- **`success-*`** (green) — something completed or passed.
+- **`error-*`** (same pink as `critical-*`) — failure and validation messages.
+- **`primary-*`** (indigo) — info messages and selected rows. For text, use
+  `primary-hover`; there is no `primary-shade`.
+
+Rules for status colours:
+
+- Use `error` for a failure or validation message and `critical` for a status's
+  severity; they share one colour.
+- Never show a status by colour alone: always pair it with an icon or a label.
+- Use `warning-fill` on white cards only, or pair it with an icon and label. It
+  is too light to stand alone on a grey page (`gray-50` and darker).
 
 Take neutrals from the `gray` ramp (`gray-50`/`gray-white` lightest surfaces,
 `gray-800` primary text).
@@ -230,6 +251,7 @@ Use `6` (24px) between blocks and `8` (32px) between sections.
 
 **Do**
 - Reference `primary` / `primary-hover` / `on-primary` for brand and interactive surfaces.
+- Use the status roles (`critical-*`, `warning-*`, `success-*`, `error-*`) for status, alerts and validation.
 - Take neutrals from the `gray` ramp — never eyeball a grey or mix your own.
 - Snap all spacing to the scale; use `pill` radius on buttons, `md` elsewhere.
 - Use `max1`–`max4` for marketing display headlines; `h1`–`h3` inside the product.

@@ -123,6 +123,12 @@
           "$value": {
             "hex": "#B88B24"
           }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#805D00"
+          }
         }
       },
       "red": {
@@ -166,6 +172,12 @@
           "$type": "color",
           "$value": {
             "hex": "#9A1F1F"
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#7C000B"
           }
         }
       },
@@ -211,6 +223,12 @@
           "$value": {
             "hex": "#256C8F"
           }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#015577"
+          }
         }
       },
       "indigo": {
@@ -254,6 +272,12 @@
           "$type": "color",
           "$value": {
             "hex": "#1529C4"
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#0D00A3"
           }
         }
       },
@@ -299,6 +323,12 @@
           "$value": {
             "hex": "#248E62"
           }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#00714A"
+          }
         }
       },
       "orange": {
@@ -342,6 +372,12 @@
           "$type": "color",
           "$value": {
             "hex": "#C77E00"
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#8C5701"
           }
         }
       },
@@ -387,6 +423,12 @@
           "$value": {
             "hex": "#0981A5"
           }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#026886"
+          }
         }
       },
       "purple": {
@@ -431,6 +473,12 @@
           "$value": {
             "hex": "#7F26BF"
           }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#6601A0"
+          }
         }
       },
       "pink": {
@@ -474,6 +522,12 @@
           "$type": "color",
           "$value": {
             "hex": "#AF1746"
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "hex": "#8D0134"
           }
         }
       }
