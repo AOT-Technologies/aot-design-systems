@@ -51,9 +51,10 @@ Run `make build SYSTEM=aot` afterwards to refresh its plugin copy.
   2026-11-10. A token value changes there first, by a person, and is then
   mirrored here through a change request. Don't change a value only in this
   repo.
-- To check upstream values, read the artifact's files under `project/` (for
-  example `project/tokens/colors.css`) with the Artifact tool. `/design-sync`
-  can't read or update a design system that has moved to Claude.
+- To check upstream values, read the artifact's `project/tokens.json` (compiled
+  to `project/tokens.css`) with the Artifact tool. The old `project/tokens/*.css`
+  files are archived. `/design-sync` can't read or update a design system that
+  has moved to Claude.
 - Keep the existing front-matter conventions: rem font sizes with a px comment,
   named spacing (`xs` to `3xl`), and component references such as
   `"{colors.primary}"`.
